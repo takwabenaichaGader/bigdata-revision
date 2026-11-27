@@ -1,38 +1,46 @@
-# ISIMa Big Data Learning Studio — V3
+# ISIMa Big Data Learning Studio — V4.0
 
-Plateforme formative, indépendante de l'examen officiel. 210 questions, 34 thèmes, 4 dossiers intégratifs et 8 ateliers (6 simulations + 2 activités guidées). Dr. Ing. Takwa BEN AÏCHA GADER — https://www.doyoubuzz.com/takwa-ben-aicha-gder.
+Plateforme statique de révision, année universitaire 2026–2027. Dr. Ing. Takwa BEN AÏCHA GADER. Conçue pour l'entraînement autonome, indépendamment d'ISIMa Exam.
 
-## Installation ou mise à jour
+## Contenu
+- 350 questions (55 Introduction, 99 HDFS, 70 MapReduce/YARN, 126 NoSQL), dont les 210 de V3 inchangées ; 303 questions objectives et 47 ouvertes à autoévaluation.
+- 34 fiches thématiques V3 conservées, avec une carte visuelle du parcours et les exercices associés.
+- 12 dossiers fictifs, six activités indépendantes chacun, illustrations SVG originales.
+- 16 ateliers : huit conservés, huit nouveaux, tous avec une activité indépendante associée. Deux exercices d'ordonnancement ouvrent le moteur d'entraînement.
+- Diagnostic, correction formative, favoris, révision des erreurs, séances diversifiées par thème, mode concentration, thème sombre.
+- Examen blanc de 20 questions objectives, global ou ciblé sur un parcours, durée 30/45/60/90 minutes. Aucune surveillance ni sécurité d'examen officiel.
+- Progression locale uniquement, sans compte, sans serveur, sans API externe. Le nom et le portrait de l'enseignante ainsi que les corrigés sont publics après publication.
 
-1. Décompresser l'archive. Tester la version HTML autonome dans Chrome ou Firefox.
-2. Si un dépôt `bigdata-revision` existe déjà, sauvegarder sa version actuelle, puis ouvrir ce dépôt (et non `isima-exam`). Sinon créer un dépôt public `bigdata-revision`, si la diffusion publique des contenus et du portrait est autorisée.
-3. Importer **le contenu** du ZIP à la racine du dépôt : `index.html`, `style.css`, `app.js`, `engine.js`, `bank.js`, `assets/`, `tests/`, `couverture.csv`, `README.md`, `.nojekyll`. Conserver la structure des dossiers et accepter le remplacement des fichiers existants. Vérifier que `assets/enseignante.jpg` est présent.
-4. Commit changes. Pour une première publication : Settings → Pages → Deploy from a branch → main → /(root) → Save. Pour une mise à jour, GitHub Pages doit déjà être activé ; suivre la publication dans Actions.
-5. Ouvrir l'URL indiquée dans Settings → Pages, actualiser avec Ctrl+F5. Tester les fonctionnalités avant diffusion. Aucune configuration Render ou Neon.
+## Tester en local
+Ouvrir `index.html` dans Chrome (ou le fichier HTML autonome livré séparément). Garder les fichiers et le dossier `assets` ensemble. Si le navigateur limite le stockage local pour les fichiers, tester via GitHub Pages ou un serveur local autorisé.
 
-## Test de recette
+## Publier sur GitHub Pages
+1. Télécharger et extraire l'archive V4. Ne pas importer le ZIP lui-même.
+2. Créer ou réutiliser le dépôt public `bigdata-revision`, distinct de `isima-exam`.
+3. Déposer à la racine tous les fichiers extraits, y compris `.nojekyll`, `assets/`, `tests/`, `index.html`, `style.css`, `bank.js`, `engine.js`, `app.js`, **`v4.js`**, `couverture.csv` et `README.md`. Remplacer les anciens fichiers portant les mêmes noms ; conserver les dossiers.
+4. Valider le commit. Dans Settings > Pages : Source = Deploy from a branch ; Branch = main ; dossier = / (root) ; Save.
+5. Vérifier Actions > pages build and deployment. Puis récupérer l'adresse réellement affichée dans Settings > Pages.
+6. Ouvrir le lien, vérifier logos, portrait, CV, exercices, ateliers, simulation, mode sombre et smartphone. Faire une réponse puis actualiser et fermer/réouvrir pour vérifier la progression locale.
 
-- Accueil : vérifier les deux logos, le portrait, le nom et son lien vers le CV.
-- Fiches : ouvrir une fiche, vérifier l'objectif, le résumé, l'exemple et le piège ; lancer une question de rappel.
-- Entraînement : sélectionner un QCM, demander un indice, répondre, vérifier la correction, refaire la question et ouvrir une autre question du thème.
-- Réponse ouverte : écrire une réponse, consulter le corrigé, cocher les critères et enregistrer l'autoévaluation.
-- Diagnostic : 12 questions objectives (3 par parcours). Séance guidée : jusqu'à 8 questions choisies selon les résultats locaux.
-- Cas : lancer chacun des quatre dossiers ; trois questions indépendantes par dossier.
-- Ateliers : tester les paramètres numériques et les activités HDFS/YARN.
-- Examen blanc : choisir la durée, répondre, recharger la page, vérifier le chronomètre, remettre, lire le bilan par parcours.
-- Progression : vérifier le résultat au premier essai, les réponses reprises et l'historique des simulations.
-- Smartphone : vérifier le menu, la lecture des commandes et les boutons.
+Si GitHub Pages était déjà activé, un nouveau commit sur la branche de publication suffit. Ne pas ajouter Render ou Neon. Ne pas publier de fichier `exam.private.json`, `.env`, données étudiantes ou clés secrètes.
 
-## Données et limites
+## Architecture
+- `bank.js` : données pédagogiques, 350 questions, 34 fiches et 12 dossiers.
+- `engine.js` : moteur de correction, inchangé par rapport à V3.
+- `app.js` : moteur UI V3, avec sélection de périmètre de simulation.
+- `v4.js` : nouveaux ateliers et illustrations, dossiers, navigation, thèmes et concentration.
+- `style.css` : design system V4 ; `assets/` : logos et portrait original.
+- `couverture.csv` : matrice de couverture par thème et plages de diapositives, pas une citation individuelle vérifiée pour chaque question.
 
-La clé localStorage V1 est conservée pour maintenir les données sur la même origine et le même navigateur ; les 164 identifiants historiques sont conservés. La première note d'une question déjà évaluée en V1 n'est pas reconstituée. Une origine différente (autre domaine, fichier local) dispose d'un stockage distinct. Aucune donnée n'est envoyée à un serveur. Le site public et ses corrections sont inspectables ; ne pas y déposer d'examen officiel ni de secrets. Le portrait et le CV sont publics après mise en ligne. Les réponses ouvertes sont autoévaluées ; les réponses courtes reposent sur des variantes explicites et ne constituent pas une correction sémantique. Les indices sont surtout thématiques et certains peuvent aider fortement sur les questions de rappel. Deux réussites consécutives constituent un indicateur local, pas une preuve de maîtrise durable. Les ateliers sont simplifiés. Les durées du test blanc sont locales et modifiables ; aucune sécurité d'examen officiel.
+## Progression et confidentialité
+La clé localStorage `isima-bigdata-revision-v1` et les 210 premiers identifiants sont préservés. Les données sont propres au navigateur et à l'origine du site. Aucune synchronisation ni remontée vers l'enseignante. Les résultats obtenus par autoévaluation ne sont pas des notes automatiques. Le site étant public, les corrections sont accessibles via le code source : ne pas utiliser cette plateforme comme examen officiel.
 
-## Structure et contrôle qualité
+## Contrôle qualité
+`node --test tests/engine.test.js` : neuf tests automatisés, tous réussis au moment de la livraison. Voir `tests/recette-v4.md` pour les limites et les contrôles de navigateur.
 
-`bank.js` contient les questions, fiches et cas ; `engine.js` calcule les résultats ; `app.js` affiche les parcours et gère la progression. `couverture.csv` relie chaque thème aux diapositives et identifiants des questions. Les références sont celles des supports transmis. Les 34 thèmes existants ont été enrichis ; les 46 nouvelles questions sont des exercices de rappel et d'application, pas des notions supplémentaires. Les deux PDF Hadoop partagent une partie commune. Agrégation MongoDB exclue.
 
-Tests : `node --test tests/engine.test.js` (Node.js >= 18), `node --check app.js`, `node --check bank.js`. Neuf tests passent, dont la correction de toutes les questions objectives et 100 tirages de simulation. La navigation vers une URL est bloquée par l’environnement de test ; Chromium a néanmoins rendu le HTML autonome injecté directement en mémoire. Les interactions essentielles et les quatre largeurs 390, 768, 1024 et 1440 px ont été testées sans erreur JavaScript. La persistance a été testée avec une simulation de l’API localStorage en mémoire, et non après fermeture réelle du navigateur. Aucun déploiement effectué sur votre compte.
+## V4.1 — Édition visuelle
+Les illustrations 3D réutilisent exclusivement les images des supports PDF fournis. `provenance-visuels.csv` documente les fichiers, pages PDF et dimensions. Les 4 parcours, 12 dossiers, 34 fiches et 16 en-têtes de laboratoires utilisent les nouvelles ressources WebP ; les images sont contextuelles et ne constituent pas des mesures ou des photographies certifiées. Les schémas de rack, pipeline, blocs et comparaison Combiner sont améliorés sans modifier les calculs. La banque, le moteur et la clé de stockage sont inchangés.
 
-## Nouveautés V3
-
-Refonte graphique de tous les écrans, navigation en trois groupes, accueil éditorial, portrait agrandi (150 × 200 px sur ordinateur, 110 × 146 px sur smartphone), lien CV, illustrations vectorielles des parcours, nouveaux styles des fiches, formulaires, corrections et tableaux. Les fichiers `bank.js`, `engine.js` et `couverture.csv` sont identiques à la V2. Aucun nouveau concept n’est ajouté. Une consigne de réponse courte a été clarifiée.
+### Mise à jour GitHub Pages
+Importer tout le contenu de cette archive à la racine du dépôt de révision. Le nouveau fichier `visuals.js` et tous les WebP de `assets/` sont obligatoires. Ne pas modifier isima-exam.

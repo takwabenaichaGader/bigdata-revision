@@ -3628,28 +3628,2308 @@ window.BIGDATA = {
         "resource manager",
         "resourcemanager"
       ]
+    },
+    {
+      "id": "q211",
+      "theme": "dimension",
+      "chapter": "intro",
+      "level": 2,
+      "prompt": "Un atelier de 2 400 capteurs émet 5 messages/s/capteur, chacun de 250 octets. Calculez le débit en Mo/s (unités décimales).",
+      "explanation": "2 400 × 5 × 250 = 3 000 000 octets/s = 3 Mo/s. Le débit ne renseigne pas directement sur la latence.",
+      "type": "number",
+      "case": 1,
+      "answer": 3
+    },
+    {
+      "id": "q212",
+      "theme": "qualite",
+      "chapter": "intro",
+      "level": 3,
+      "prompt": "Des capteurs transmettent parfois deux fois la même mesure et parfois aucune mesure durant dix secondes. Expliquez le risque pour une alerte et deux vérifications utiles.",
+      "explanation": "Les doublons peuvent fausser une fréquence ou un agrégat ; les absences peuvent masquer un incident. Contrôler les répétitions et la fraîcheur/complétude avant d’interpréter les mesures.",
+      "type": "open",
+      "case": 1,
+      "criteria": [
+        "Repérer doublons et absences",
+        "Expliquer leur effet sur une décision",
+        "Proposer des contrôles adaptés"
+      ]
+    },
+    {
+      "id": "q213",
+      "theme": "modes",
+      "chapter": "intro",
+      "level": 2,
+      "prompt": "Une usine exige une alerte en cinq secondes et un rapport de maintenance chaque nuit. Quelle organisation est la plus naturelle ?",
+      "explanation": "La contrainte de délai motive le traitement continu ; le rapport historique peut être calculé en batch.",
+      "type": "qcm",
+      "case": 1,
+      "options": [
+        "Batch nocturne pour les deux",
+        "Streaming pour le rapport mais batch pour l’alerte",
+        "Stockage seul sans traitement",
+        "Flux pour l’alerte et batch pour le rapport"
+      ],
+      "correct": [
+        3
+      ]
+    },
+    {
+      "id": "q214",
+      "theme": "blocs",
+      "chapter": "hdfs",
+      "level": 2,
+      "prompt": "Une archive de 780 MiB est écrite dans HDFS avec des blocs de 256 MiB. Quelle taille utile, en MiB, occupe le dernier bloc ?",
+      "explanation": "Trois blocs complets occupent 768 MiB ; le quatrième contient 12 MiB. La taille de bloc n’est pas un espace réservé pour le dernier bloc.",
+      "type": "number",
+      "case": 2,
+      "answer": 12
+    },
+    {
+      "id": "q215",
+      "theme": "meta",
+      "chapter": "hdfs",
+      "level": 3,
+      "prompt": "Un administrateur restaure une ancienne FsImage sans rejouer les modifications récentes. Quel risque doit-il examiner ?",
+      "explanation": "EditLog conserve les modifications depuis le dernier état de référence. Ne pas le rejouer peut faire perdre des modifications de métadonnées.",
+      "type": "qcm",
+      "case": 2,
+      "options": [
+        "Une transformation automatique des blocs en splits",
+        "Un état de l’espace de noms incomplet",
+        "Une multiplication du facteur de réplication",
+        "Une augmentation mécanique de la taille des fichiers"
+      ],
+      "correct": [
+        1
+      ]
+    },
+    {
+      "id": "q216",
+      "theme": "config",
+      "chapter": "hdfs",
+      "level": 2,
+      "prompt": "L’archive est sur HDFS et doit être récupérée sur le poste local. Complétez : hdfs dfs ___ /archives/a.txt ./",
+      "explanation": "La source est dans HDFS et la destination est locale : -get, à distinguer de -put.",
+      "type": "short",
+      "case": 2,
+      "answers": [
+        " -get",
+        "-get"
+      ]
+    },
+    {
+      "id": "q217",
+      "theme": "redis",
+      "chapter": "nosql",
+      "level": 2,
+      "prompt": "Une session Redis est créée avec EX 900. Quelle durée de validité initiale représente cette valeur, en minutes ?",
+      "explanation": "EX exprime des secondes. 900 / 60 = 15 minutes ; une lecture ne prolonge pas automatiquement le TTL.",
+      "type": "number",
+      "case": 3,
+      "answer": 15
+    },
+    {
+      "id": "q218",
+      "theme": "choix",
+      "chapter": "nosql",
+      "level": 3,
+      "prompt": "Une commande est enregistrée mais la diminution du stock échoue. Expliquez quelle propriété ACID doit empêcher un état partiellement validé et pourquoi.",
+      "explanation": "L’atomicité impose que la création de commande et la diminution du stock soient validées ensemble ou annulées ensemble. Il ne s’agit pas de la cohérence au sens CAP.",
+      "type": "open",
+      "case": 3,
+      "criteria": [
+        "Nommer l’atomicité",
+        "Relier les deux modifications à une transaction",
+        "Expliquer l’annulation de l’ensemble en cas d’échec"
+      ]
+    },
+    {
+      "id": "q219",
+      "theme": "familles",
+      "chapter": "nosql",
+      "level": 2,
+      "prompt": "La boutique connaît l’identifiant exact d’une session et veut seulement retrouver son panier temporaire. Quel accès est prioritaire ?",
+      "explanation": "Une clé connue permet un accès direct et un TTL limite la durée de vie.",
+      "type": "qcm",
+      "case": 3,
+      "options": [
+        "Parcours de graphe des relations",
+        "Clé–valeur avec expiration",
+        "Lecture par plage de clustering",
+        "Jointure de toutes les fiches produits"
+      ],
+      "correct": [
+        1
+      ]
+    },
+    {
+      "id": "q220",
+      "theme": "pipeline",
+      "chapter": "mr",
+      "level": 2,
+      "prompt": "On souhaite compter le nombre de ventes par catégorie, et non leur montant. Quelle paire doit émettre Map ?",
+      "explanation": "La clé fixe le regroupement ; la valeur 1 permet un comptage par somme.",
+      "type": "qcm",
+      "case": 4,
+      "options": [
+        "(catégorie, 1)",
+        "(catégorie, prix)",
+        "(prix, catégorie)",
+        "(ville, prix)"
+      ],
+      "correct": [
+        0
+      ]
+    },
+    {
+      "id": "q221",
+      "theme": "shuffle",
+      "chapter": "mr",
+      "level": 3,
+      "prompt": "Deux Mappers émettent chacun la clé textile. Que doit garantir la redistribution ?",
+      "explanation": "Le partitionnement par clé permet au Reducer de recevoir toutes les valeurs de la même clé.",
+      "type": "qcm",
+      "case": 4,
+      "options": [
+        "Chaque Mapper conserve un Reducer privé",
+        "Chaque occurrence est envoyée à un Reducer différent",
+        "Le NameNode fusionne les valeurs",
+        "Les valeurs de textile arrivent au même Reducer"
+      ],
+      "correct": [
+        3
+      ]
+    },
+    {
+      "id": "q222",
+      "theme": "cas",
+      "chapter": "mr",
+      "level": 2,
+      "prompt": "Trois ventes de Sousse valent 80, 35 et 105 DT ; une vente de Tunis vaut 60 DT. Pour un total par ville, quel résultat numérique obtient-on pour Sousse ?",
+      "explanation": "80 + 35 + 105 = 220 DT. La vente de Tunis appartient à un autre groupe.",
+      "type": "number",
+      "case": 4,
+      "answer": 220
+    },
+    {
+      "id": "q223",
+      "theme": "dimension",
+      "chapter": "intro",
+      "level": 2,
+      "prompt": "Un service archive 8 000 images de 25 Mo par jour. Quel volume brut en To décimaux faut-il pour 10 jours ?",
+      "explanation": "8 000 × 25 × 10 = 2 000 000 Mo = 2 To. Réplication et marge ne sont pas demandées.",
+      "type": "number",
+      "case": 5,
+      "answer": 2
+    },
+    {
+      "id": "q224",
+      "theme": "blocs",
+      "chapter": "hdfs",
+      "level": 2,
+      "prompt": "L’hôpital conserve de grands fichiers d’imagerie, relus séquentiellement pour une analyse nocturne. Quel argument soutient HDFS ?",
+      "explanation": "HDFS est conçu pour les grands volumes, les lectures séquentielles et les traitements batch, pas les petites mises à jour interactives.",
+      "type": "qcm",
+      "case": 5,
+      "options": [
+        "Il privilégie le débit sur de grands fichiers",
+        "Il garantit une modification aléatoire de quelques octets à faible latence",
+        "Il remplace la nécessité de métadonnées",
+        "Il transforme les fichiers en documents BSON"
+      ],
+      "correct": [
+        0
+      ]
+    },
+    {
+      "id": "q225",
+      "theme": "document",
+      "chapter": "nosql",
+      "level": 2,
+      "prompt": "Les fiches d’équipement ont des attributs différents selon le type d’appareil. Quelle représentation étudiée est naturelle ?",
+      "explanation": "Le document regroupe les attributs liés ; sa flexibilité permet des propriétés propres à la catégorie.",
+      "type": "qcm",
+      "case": 5,
+      "options": [
+        "Clé–valeur seule sans accès aux attributs",
+        "Graphe uniquement pour enregistrer un prix",
+        "Partition temporelle imposée à chaque fiche",
+        "Document avec champs communs et sous-documents spécifiques"
+      ],
+      "correct": [
+        3
+      ]
+    },
+    {
+      "id": "q226",
+      "theme": "modelisation",
+      "chapter": "nosql",
+      "level": 3,
+      "prompt": "Chaque équipement possède trois caractéristiques stables, mais peut recevoir des milliers de comptes rendus. Proposez une organisation MongoDB et justifiez-la.",
+      "explanation": "Embedding pour les caractéristiques consultées ensemble ; referencing pour une collection de comptes rendus autonome, reliée par identifiant. L’application maintient la cohérence du lien.",
+      "type": "open",
+      "case": 5,
+      "criteria": [
+        "Intégrer les caractéristiques bornées",
+        "Référencer les comptes rendus à croissance forte",
+        "Justifier selon lectures et évolution"
+      ]
+    },
+    {
+      "id": "q227",
+      "theme": "dimension",
+      "chapter": "intro",
+      "level": 2,
+      "prompt": "Un test révèle un débit satisfaisant mais un p95 de 9 s pour un objectif de 5 s. Quelle conclusion ?",
+      "explanation": "Débit et latence sont distincts. Le p95 doit satisfaire la contrainte annoncée.",
+      "type": "qcm",
+      "case": 5,
+      "options": [
+        "Le débit valide tous les critères",
+        "Le critère de latence est non satisfait",
+        "La latence est satisfaisante si la moyenne est basse",
+        "Le volume suffit à prouver la réactivité"
+      ],
+      "correct": [
+        1
+      ]
+    },
+    {
+      "id": "q228",
+      "theme": "lecture",
+      "chapter": "hdfs",
+      "level": 2,
+      "prompt": "Lors de la lecture d’un fichier d’imagerie dans HDFS, quel échange évite de saturer le NameNode ?",
+      "explanation": "Le NameNode fournit les emplacements ; le flux utilisateur circule directement avec les DataNodes.",
+      "type": "qcm",
+      "case": 5,
+      "options": [
+        "Transférer les blocs directement des DataNodes au client",
+        "Transférer tous les blocs au NameNode d’abord",
+        "Faire du Secondary NameNode un relais de données",
+        "Transférer les blocs via ResourceManager"
+      ],
+      "correct": [
+        0
+      ]
+    },
+    {
+      "id": "q229",
+      "theme": "modes",
+      "chapter": "intro",
+      "level": 2,
+      "prompt": "Un centre de transport veut détecter les ralentissements pendant leur apparition et produire un bilan mensuel. Quel choix répond aux deux besoins ?",
+      "explanation": "Le streaming traite les événements au fil de leur arrivée ; le batch traite un ensemble accumulé.",
+      "type": "qcm",
+      "case": 6,
+      "options": [
+        "Batch mensuel uniquement",
+        "Streaming pour le bilan uniquement et pas de détection",
+        "HDFS seul pour décider des alertes",
+        "Streaming pour la détection, batch pour le bilan"
+      ],
+      "correct": [
+        3
+      ]
+    },
+    {
+      "id": "q230",
+      "theme": "cassandra",
+      "chapter": "nosql",
+      "level": 2,
+      "prompt": "Pour retrouver les mesures d’un bus par jour puis par intervalle horaire, complétez la clé de clustering dans PRIMARY KEY ((bus_id, jour), ___). Le champ d’horodatage est ts.",
+      "explanation": "Le regroupement bus/jour identifie la partition et ts ordonne les lignes à l’intérieur.",
+      "type": "short",
+      "case": 6,
+      "answers": [
+        "ts"
+      ]
+    },
+    {
+      "id": "q231",
+      "theme": "graphe",
+      "chapter": "nosql",
+      "level": 2,
+      "prompt": "Une application doit découvrir les correspondances possibles entre arrêts. Quelle structure facilite naturellement cette recherche ?",
+      "explanation": "Un graphe représente les entités et leurs relations ; le parcours explore les connexions.",
+      "type": "qcm",
+      "case": 6,
+      "options": [
+        "Tableau de documents sans liens explicites",
+        "Nœuds d’arrêts reliés par des relations",
+        "Clé par session avec TTL",
+        "Partition par date uniquement"
+      ],
+      "correct": [
+        1
+      ]
+    },
+    {
+      "id": "q232",
+      "theme": "qualite",
+      "chapter": "intro",
+      "level": 3,
+      "prompt": "Deux véhicules envoient des mesures correctes mais l’une arrive avec trois minutes de retard. Expliquez pourquoi la véracité seule ne garantit pas une décision utile.",
+      "explanation": "Une mesure exacte mais tardive peut décrire un état dépassé. Contrôler l’horodatage et le délai d’arrivée avant de déclencher l’action.",
+      "type": "open",
+      "case": 6,
+      "criteria": [
+        "Distinguer exactitude et fraîcheur",
+        "Relier retard à la décision",
+        "Proposer un contrôle temporel"
+      ]
+    },
+    {
+      "id": "q233",
+      "theme": "distribution",
+      "chapter": "nosql",
+      "level": 2,
+      "prompt": "Un seul bus très actif génère 60 % des accès d’une partition. Quel diagnostic est prioritaire ?",
+      "explanation": "Une répartition déséquilibrée peut saturer un nœud alors que les autres sont peu utilisés.",
+      "type": "qcm",
+      "case": 6,
+      "options": [
+        "Absence certaine de réplication",
+        "Trop grande cohérence ACID",
+        "Nombre trop élevé de modèles de données",
+        "Point chaud lié à la distribution des accès"
+      ],
+      "correct": [
+        3
+      ]
+    },
+    {
+      "id": "q234",
+      "theme": "decision",
+      "chapter": "intro",
+      "level": 2,
+      "prompt": "Remettez dans l’ordre les transformations qui conduisent d’une mesure de trafic à une intervention.",
+      "explanation": "Le cours distingue données, information, décision et action. L’effet observé permet d’évaluer la valeur de la décision.",
+      "type": "order",
+      "case": 6,
+      "steps": [
+        "Collecter les mesures",
+        "Interpréter les mesures dans leur contexte",
+        "Choisir une action",
+        "Observer l’effet de l’action"
+      ]
+    },
+    {
+      "id": "q235",
+      "theme": "pannes",
+      "chapter": "hdfs",
+      "level": 2,
+      "prompt": "B1 est sur N1,N2,N3 ; B2 sur N2,N3,N4. N2 et N4 sont indisponibles. Combien d’exemplaires de B2 restent accessibles avant re-réplication ?",
+      "explanation": "N3 seul possède encore B2. Le fichier reste reconstructible si B1 et B2 disposent de copies lisibles.",
+      "type": "number",
+      "case": 7,
+      "answer": 1
+    },
+    {
+      "id": "q236",
+      "theme": "roles",
+      "chapter": "hdfs",
+      "level": 2,
+      "prompt": "Le NameNode reçoit toujours les heartbeats d’un nœud mais a besoin de connaître les blocs hébergés. Quel message fournit cet inventaire ?",
+      "explanation": "Les heartbeats signalent la présence ; les block reports décrivent les blocs du DataNode.",
+      "type": "qcm",
+      "case": 7,
+      "options": [
+        "Block report",
+        "Heartbeat seul",
+        "Accusé de réception du client",
+        "Sortie du Reducer"
+      ],
+      "correct": [
+        0
+      ]
+    },
+    {
+      "id": "q237",
+      "theme": "meta",
+      "chapter": "hdfs",
+      "level": 2,
+      "prompt": "Un cluster HA a un NameNode actif et un Standby à jour. Quel composant est destiné à reprendre le rôle actif en cas de basculement ?",
+      "explanation": "Le Standby assure la relève dans une architecture HA correctement configurée. Le Secondary historique produit des checkpoints.",
+      "type": "qcm",
+      "case": 7,
+      "options": [
+        "Secondary NameNode",
+        "DataNode qui a le plus de blocs",
+        "ApplicationMaster",
+        "Standby NameNode"
+      ],
+      "correct": [
+        3
+      ]
+    },
+    {
+      "id": "q238",
+      "theme": "ecriture",
+      "chapter": "hdfs",
+      "level": 3,
+      "prompt": "Un paquet n’a pas été acquitté par l’ensemble du pipeline. Quelle information permet de reprendre l’envoi ?",
+      "explanation": "Les paquets non acquittés restent connus du client. Le pipeline peut être reconfiguré puis l’envoi repris.",
+      "type": "qcm",
+      "case": 7,
+      "options": [
+        "La sortie Shuffle du job",
+        "La seule FsImage",
+        "Les paquets en attente dans Ack Queue",
+        "La taille d’InputSplit"
+      ],
+      "correct": [
+        2
+      ]
+    },
+    {
+      "id": "q239",
+      "theme": "pannes",
+      "chapter": "hdfs",
+      "level": 3,
+      "prompt": "Toutes les copies d’un bloc sont sur des nœuds différents mais dans le même rack. Expliquez le risque et le rôle de la topologie.",
+      "explanation": "Une panne commune du rack peut rendre toutes les copies indisponibles. Le rack awareness vise à limiter ce risque, avec un compromis de trafic réseau et d’écriture.",
+      "type": "open",
+      "case": 7,
+      "criteria": [
+        "Identifier la panne commune du rack",
+        "Distinguer machines distinctes et racks distincts",
+        "Relier placement et coût réseau"
+      ]
+    },
+    {
+      "id": "q240",
+      "theme": "locality",
+      "chapter": "hdfs",
+      "level": 2,
+      "prompt": "Le bloc nécessaire est accessible sur un nœud proche ; le nœud local est indisponible. Quel placement de Map est cohérent ?",
+      "explanation": "La data locality réduit les transferts ; si le placement local est impossible, la proximité réseau reste utile.",
+      "type": "qcm",
+      "case": 7,
+      "options": [
+        "Privilégier un nœud proche des données si possible",
+        "Toujours copier toutes les données au client",
+        "Lancer exclusivement sur le NameNode",
+        "Augmenter le nombre de Reducers pour retrouver le bloc"
+      ],
+      "correct": [
+        0
+      ]
+    },
+    {
+      "id": "q241",
+      "theme": "cas",
+      "chapter": "mr",
+      "level": 2,
+      "prompt": "Les traces contiennent /a, /b, /a, /c, /a, /b. Quel compteur final pour /a ?",
+      "explanation": "Map émet (/a,1) à chaque occurrence ; Shuffle regroupe trois valeurs et Reduce les additionne.",
+      "type": "number",
+      "case": 8,
+      "answer": 3
+    },
+    {
+      "id": "q242",
+      "theme": "pipeline",
+      "chapter": "mr",
+      "level": 2,
+      "prompt": "On veut connaître le nombre de visites par URL. Chaque ligne décrit une visite. Quelle paire convient ?",
+      "explanation": "La clé URL détermine le groupe et la valeur 1 encode une visite.",
+      "type": "qcm",
+      "case": 8,
+      "options": [
+        "(date, URL)",
+        "(URL, ligne entière)",
+        "(URL, 1)",
+        "(1, date)"
+      ],
+      "correct": [
+        2
+      ]
+    },
+    {
+      "id": "q243",
+      "theme": "shuffle",
+      "chapter": "mr",
+      "level": 2,
+      "prompt": "Un Mapper émet 120 paires (même URL,1). Si un Combiner de somme s’applique à toutes ces paires, combien de paires produit-il pour cette URL ?",
+      "explanation": "La pré-agrégation locale peut produire (URL,120). Le framework ne garantit pas l’exécution systématique du Combiner.",
+      "type": "number",
+      "case": 8,
+      "answer": 1
+    },
+    {
+      "id": "q244",
+      "theme": "shuffle",
+      "chapter": "mr",
+      "level": 3,
+      "prompt": "Un collègue pense que le Shuffle est inutile parce que chaque Mapper a déjà trié ses sorties. Expliquez ce qu’il manque.",
+      "explanation": "Trier localement ne rapproche pas les occurrences d’une clé présentes sur d’autres nœuds. Shuffle/Sort redistribue et regroupe les valeurs par clé avant Reduce.",
+      "type": "open",
+      "case": 8,
+      "criteria": [
+        "Distinguer tri local et redistribution globale",
+        "Expliquer la convergence des mêmes clés",
+        "Relier au résultat complet du Reducer"
+      ]
+    },
+    {
+      "id": "q245",
+      "theme": "limites",
+      "chapter": "mr",
+      "level": 2,
+      "prompt": "Le rapport doit être actualisé après de nombreux calculs itératifs avec des échanges intermédiaires. Quel coût de MapReduce faut-il discuter ?",
+      "explanation": "MapReduce peut matérialiser des intermédiaires sur disque ; le lancement de tâches et les étapes répétées ont un coût.",
+      "type": "qcm",
+      "case": 8,
+      "options": [
+        "Impossibilité de répartir les données",
+        "Absence de toute reprise sur panne",
+        "Absence de paires clé-valeur",
+        "Matérialisation intermédiaire et ordonnancement"
+      ],
+      "correct": [
+        3
+      ]
+    },
+    {
+      "id": "q246",
+      "theme": "splits",
+      "chapter": "mr",
+      "level": 2,
+      "prompt": "Dans un modèle où chaque split crée une Map, un fichier splittable de 900 MiB est découpé en unités de 256 MiB. Combien de Maps ?",
+      "explanation": "Dans ce modèle simplifié, plafond(900/256)=4. Un split est une unité logique de travail.",
+      "type": "number",
+      "case": 8,
+      "answer": 4
+    },
+    {
+      "id": "q247",
+      "theme": "dimension",
+      "chapter": "intro",
+      "level": 2,
+      "prompt": "Un système reçoit 12 Mo/s pendant 24 h. Quel volume brut en To décimaux, sans marge ni réplication ?",
+      "explanation": "12 × 86 400 = 1 036 800 Mo = 1,0368 To.",
+      "type": "number",
+      "case": 9,
+      "answer": 1.0368
+    },
+    {
+      "id": "q248",
+      "theme": "dimension",
+      "chapter": "intro",
+      "level": 3,
+      "prompt": "Un candidat possède 100 To pour un besoin de 90 To, 45 Mo/s pour un besoin de 50 Mo/s, et une latence non testée. Quel verdict ?",
+      "explanation": "Le débit est insuffisant ; la latence demeure inconnue. Une contrainte critique non satisfaite suffit à rejeter le candidat.",
+      "type": "qcm",
+      "case": 9,
+      "options": [
+        "Rejeter en l’état et mesurer la latence après correction du débit",
+        "Valider car le stockage suffit",
+        "Valider car les deux débits sont proches",
+        "Rejeter uniquement à cause de la latence déjà mesurée"
+      ],
+      "correct": [
+        0
+      ]
+    },
+    {
+      "id": "q249",
+      "theme": "echelle",
+      "chapter": "intro",
+      "level": 3,
+      "prompt": "Quatre serveurs ont chacun une capacité de 1 500 requêtes/s. Expliquez pourquoi 6 000 requêtes/s n’est qu’un maximum théorique.",
+      "explanation": "Le produit 4 × 1 500 suppose une charge parfaitement répartie et sans surcoût. Réseau, coordination et saturation d’une partition peuvent réduire la capacité réelle.",
+      "type": "open",
+      "case": 9,
+      "criteria": [
+        "Calculer la capacité idéale",
+        "Identifier le coût de coordination ou réseau",
+        "Discuter la répartition et les points chauds"
+      ]
+    },
+    {
+      "id": "q250",
+      "theme": "qualite",
+      "chapter": "intro",
+      "level": 2,
+      "prompt": "Le même service reçoit des images, des logs textuels et des mesures numériques. Quel V décrit principalement cette diversité ?",
+      "explanation": "La variété concerne les formats et structures hétérogènes, non la vitesse ni la qualité.",
+      "type": "qcm",
+      "case": 9,
+      "options": [
+        "Vélocité",
+        "Valeur",
+        "Variété",
+        "Véracité"
+      ],
+      "correct": [
+        2
+      ]
+    },
+    {
+      "id": "q251",
+      "theme": "echelle",
+      "chapter": "intro",
+      "level": 2,
+      "prompt": "Un serveur atteint la limite de mémoire et le service peut répartir ses données sur plusieurs nœuds. Quelle stratégie mérite d’être testée ?",
+      "explanation": "Le scale-out ajoute des machines et répartit les traitements/données ; le bénéfice doit être mesuré.",
+      "type": "qcm",
+      "case": 9,
+      "options": [
+        "Scale-up sans tenir compte de la limite physique",
+        "Scale-out, avec mesure du coût de coordination",
+        "Réplication seule comme garantie d’accélération",
+        "Suppression de la distribution"
+      ],
+      "correct": [
+        1
+      ]
+    },
+    {
+      "id": "q252",
+      "theme": "decision",
+      "chapter": "intro",
+      "level": 2,
+      "prompt": "Un service possède des données fiables mais aucune procédure d’intervention lorsqu’une alerte est émise. Pourquoi la chaîne de valeur reste-t-elle incomplète ?",
+      "explanation": "L’information ne produit pas automatiquement de valeur : elle doit orienter une décision, une action puis l’observation de son effet.",
+      "type": "open",
+      "case": 9,
+      "criteria": [
+        "Distinguer information et décision",
+        "Identifier l’action manquante",
+        "Relier valeur et effet observable"
+      ]
+    },
+    {
+      "id": "q253",
+      "theme": "yarn",
+      "chapter": "mr",
+      "level": 2,
+      "prompt": "Une application doit négocier ses ressources puis suivre ses propres tâches. Quel rôle correspond à cette responsabilité ?",
+      "explanation": "ApplicationMaster est propre à l’application ; ResourceManager arbitre globalement et NodeManager agit sur les nœuds.",
+      "type": "qcm",
+      "case": 10,
+      "options": [
+        "ResourceManager seul",
+        "NameNode",
+        "TaskTracker en architecture YARN",
+        "ApplicationMaster"
+      ],
+      "correct": [
+        3
+      ]
+    },
+    {
+      "id": "q254",
+      "theme": "yarn",
+      "chapter": "mr",
+      "level": 2,
+      "prompt": "Un administrateur confond les slots Map/Reduce fixes et les allocations de CPU/mémoire. Quelle évolution distingue YARN de MRv1 ?",
+      "explanation": "YARN sépare la gestion des ressources et le suivi des applications, avec des conteneurs de ressources plutôt que des slots rigides.",
+      "type": "qcm",
+      "case": 10,
+      "options": [
+        "Retour à un seul JobTracker pour tous les moteurs",
+        "Remplacement des DataNodes par des slots",
+        "Allocation dynamique de ressources et séparation du suivi applicatif",
+        "Suppression des tâches Map"
+      ],
+      "correct": [
+        2
+      ]
+    },
+    {
+      "id": "q255",
+      "theme": "splits",
+      "chapter": "mr",
+      "level": 2,
+      "prompt": "Deux fichiers splittables de 300 et 500 MiB sont découpés séparément en splits de 128 MiB dans le modèle du cours. Combien de Maps ?",
+      "explanation": "Plafond(300/128)=3 et plafond(500/128)=4 ; total 7. Ne pas découper la somme comme si les fichiers étaient un seul fichier.",
+      "type": "number",
+      "case": 10,
+      "answer": 7
+    },
+    {
+      "id": "q256",
+      "theme": "splits",
+      "chapter": "mr",
+      "level": 3,
+      "prompt": "Sept Maps existent et le cluster peut en exécuter trois simultanément. Quel est le nombre de tâches Map créées ?",
+      "explanation": "La capacité simultanée ne détermine pas le nombre de tâches. Elle limite le parallélisme à un instant donné.",
+      "type": "qcm",
+      "case": 10,
+      "options": [
+        "7",
+        "3",
+        "9",
+        "4"
+      ],
+      "correct": [
+        0
+      ]
+    },
+    {
+      "id": "q257",
+      "theme": "yarn",
+      "chapter": "mr",
+      "level": 3,
+      "prompt": "Un étudiant affirme que chaque conteneur YARN est obligatoirement une instance Docker. Corrigez cette affirmation.",
+      "explanation": "YARN alloue des ressources nécessaires à l’exécution. Docker fournit un environnement isolé basé sur une image ; il peut servir de runtime dans certaines configurations, sans être obligatoire.",
+      "type": "open",
+      "case": 10,
+      "criteria": [
+        "Définir l’allocation YARN",
+        "Définir l’environnement isolé Docker",
+        "Expliquer qu’ils ne sont pas synonymes"
+      ]
+    },
+    {
+      "id": "q258",
+      "theme": "hadoop",
+      "chapter": "hdfs",
+      "level": 2,
+      "prompt": "Une plateforme doit conserver les fichiers et arbitrer les ressources de plusieurs applications. Quels composants assurent ces fonctions ?",
+      "explanation": "HDFS stocke ; YARN gère les ressources ; MapReduce est un moteur de traitement batch.",
+      "type": "qcm",
+      "case": 10,
+      "options": [
+        "YARN pour les fichiers et HDFS pour les CPU",
+        "MapReduce pour les métadonnées et Redis pour les slots",
+        "HDFS pour le stockage et YARN pour les ressources",
+        "NameNode pour tout le calcul et les ressources"
+      ],
+      "correct": [
+        2
+      ]
+    },
+    {
+      "id": "q259",
+      "theme": "document",
+      "chapter": "nosql",
+      "level": 2,
+      "prompt": "Un produit possède _id: 42 (numérique). Une recherche utilise _id: \"42\". Que faut-il anticiper ?",
+      "explanation": "Le type fait partie de la valeur. Une chaîne et un nombre ne sont pas identiques.",
+      "type": "qcm",
+      "case": 11,
+      "options": [
+        "MongoDB convertit toujours les deux automatiquement",
+        "La valeur chaîne n’est pas équivalente à l’identifiant numérique",
+        "La recherche modifie le document",
+        "L’index rend les types identiques"
+      ],
+      "correct": [
+        1
+      ]
+    },
+    {
+      "id": "q260",
+      "theme": "validation",
+      "chapter": "nosql",
+      "level": 2,
+      "prompt": "Dans une règle $jsonSchema, quel mot-clé permet d’imposer la présence des champs name et price ?",
+      "explanation": "required énumère les champs obligatoires ; properties décrit les types et contraintes.",
+      "type": "short",
+      "case": 11,
+      "answers": [
+        "required"
+      ]
+    },
+    {
+      "id": "q261",
+      "theme": "validation",
+      "chapter": "nosql",
+      "level": 2,
+      "prompt": "Un document contient name:\"Casque\", price:-5. Le prix doit être numérique et supérieur ou égal à zéro. Quelle conclusion ?",
+      "explanation": "Le contrôle du type et la contrainte de domaine sont deux vérifications distinctes.",
+      "type": "qcm",
+      "case": 11,
+      "options": [
+        "Le type est invalide parce que le nombre est négatif",
+        "La présence de name suffit à valider tout le document",
+        "La flexibilité annule la règle de validation",
+        "Le type est compatible mais la contrainte minimum est violée"
+      ],
+      "correct": [
+        3
+      ]
+    },
+    {
+      "id": "q262",
+      "theme": "modelisation",
+      "chapter": "nosql",
+      "level": 3,
+      "prompt": "Un fournisseur est partagé par des milliers de produits et son adresse change régulièrement. Comparez duplication de l’adresse et référence.",
+      "explanation": "Une référence évite de mettre à jour des milliers de copies de l’adresse, mais peut nécessiter une lecture supplémentaire et le maintien de la cohérence par l’application.",
+      "type": "open",
+      "case": 11,
+      "criteria": [
+        "Identifier la donnée partagée",
+        "Expliquer le coût des mises à jour dupliquées",
+        "Justifier une référence et son coût de lecture"
+      ]
+    },
+    {
+      "id": "q263",
+      "theme": "crud",
+      "chapter": "nosql",
+      "level": 2,
+      "prompt": "Complétez la méthode qui retourne un document ou null : db.products.___({_id:42})",
+      "explanation": "findOne retourne un document correspondant ou null ; find retourne un curseur.",
+      "type": "short",
+      "case": 11,
+      "answers": [
+        "findOne",
+        "findOne()"
+      ]
+    },
+    {
+      "id": "q264",
+      "theme": "modif",
+      "chapter": "nosql",
+      "level": 2,
+      "prompt": "Une commande updateOne renvoie matchedCount:1 et modifiedCount:0. Quelle interprétation est possible ?",
+      "explanation": "matchedCount indique la correspondance, modifiedCount la modification effective. Un document déjà à la valeur demandée peut rester inchangé.",
+      "type": "qcm",
+      "case": 11,
+      "options": [
+        "Un document correspondait mais la valeur demandée était déjà présente",
+        "Aucun document ne correspondait",
+        "Deux documents ont été supprimés",
+        "La mise à jour a forcément créé un nouveau document"
+      ],
+      "correct": [
+        0
+      ]
+    },
+    {
+      "id": "q265",
+      "theme": "crud",
+      "chapter": "nosql",
+      "level": 2,
+      "prompt": "Une recherche filtre brand:\"A\" et projette {_id:0,name:1}. Quel effet ?",
+      "explanation": "Le filtre sélectionne les documents et la projection choisit les champs à retourner.",
+      "type": "qcm",
+      "case": 12,
+      "options": [
+        "Tous les produits sont retournés avec leur marque",
+        "Les documents de marque A sont supprimés",
+        "Le filtre ne sélectionne que les documents sans identifiant",
+        "Seuls les noms des documents de marque A sont retournés"
+      ],
+      "correct": [
+        3
+      ]
+    },
+    {
+      "id": "q266",
+      "theme": "pages",
+      "chapter": "nosql",
+      "level": 2,
+      "prompt": "Les identifiants triés sont 11, 15, 20, 23, 30. Une requête applique skip(2).limit(2). Quel est le premier identifiant retourné ?",
+      "explanation": "On ignore les deux premiers puis on prend deux éléments : 20 et 23.",
+      "type": "number",
+      "case": 12,
+      "answer": 20
+    },
+    {
+      "id": "q267",
+      "theme": "pages",
+      "chapter": "nosql",
+      "level": 3,
+      "prompt": "Un catalogue propose une page très éloignée avec skip(200000). Expliquez le coût potentiel et l’intérêt d’une pagination par clé.",
+      "explanation": "Un grand décalage peut obliger le moteur à parcourir beaucoup d’entrées. Une reprise après le dernier _id reçu évite ce décalage massif si l’accès est adapté et ordonné.",
+      "type": "open",
+      "case": 12,
+      "criteria": [
+        "Identifier le parcours des entrées ignorées",
+        "Expliquer le point de reprise par dernière clé",
+        "Mentionner un ordre stable"
+      ]
+    },
+    {
+      "id": "q268",
+      "theme": "index",
+      "chapter": "nosql",
+      "level": 2,
+      "prompt": "La requête filtre brand puis trie price décroissant. Quel index composé correspond le mieux à ce besoin ?",
+      "explanation": "L’ordre brand puis price correspond au filtre d’égalité et au tri dans la marque. Il s’agit d’un candidat, à vérifier par explain.",
+      "type": "qcm",
+      "case": 12,
+      "options": [
+        "{brand:1,price:-1}",
+        "{price:1} uniquement",
+        "{name:1,brand:1}",
+        "{_id:1} uniquement"
+      ],
+      "correct": [
+        0
+      ]
+    },
+    {
+      "id": "q269",
+      "theme": "index",
+      "chapter": "nosql",
+      "level": 3,
+      "prompt": "Après création d’un index, les insertions deviennent plus coûteuses. Quelle explication est cohérente ?",
+      "explanation": "Les index consomment de l’espace et nécessitent des mises à jour. Le gain de lecture doit justifier leur coût.",
+      "type": "qcm",
+      "case": 12,
+      "options": [
+        "L’index interdit toute insertion",
+        "Les documents sont tous transférés au NameNode",
+        "La projection augmente la taille des index automatiquement",
+        "L’index doit aussi être maintenu lors des écritures"
+      ],
+      "correct": [
+        3
+      ]
+    },
+    {
+      "id": "q270",
+      "theme": "modif",
+      "chapter": "nosql",
+      "level": 2,
+      "prompt": "Pour diminuer le stock de 3 unités sans remplacer le document, complétez : db.products.updateOne({_id:42},{___:{stock:-3}})",
+      "explanation": "$inc applique une variation numérique, ici négative ; $set écraserait la valeur par -3.",
+      "type": "short",
+      "case": 12,
+      "answers": [
+        "$inc"
+      ]
+    },
+    {
+      "id": "q271",
+      "theme": "dimension",
+      "chapter": "intro",
+      "level": 2,
+      "prompt": "Un flux de 2 Mo/s est conservé un jour, avec deux copies et sans marge. Quel stockage en To décimaux ?",
+      "explanation": "2 × 86400 × 2 / 1 000 000 = 0,3456 To.",
+      "type": "number",
+      "answer": 0.3456
+    },
+    {
+      "id": "q272",
+      "theme": "dimension",
+      "chapter": "intro",
+      "level": 3,
+      "prompt": "Une architecture respecte capacité et débit, mais aucune panne n’a été simulée. Que peut-on affirmer ?",
+      "explanation": "Le test de charge ne remplace pas un test de panne.",
+      "type": "qcm",
+      "options": [
+        "La résilience reste à tester",
+        "La réplication est nécessairement correcte",
+        "La disponibilité est prouvée",
+        "Le débit prouve la résistance aux pannes"
+      ],
+      "correct": [
+        0
+      ]
+    },
+    {
+      "id": "q273",
+      "theme": "blocs",
+      "chapter": "hdfs",
+      "level": 2,
+      "prompt": "Un fichier de 520 MiB utilise des blocs de 128 MiB et deux copies par bloc. Combien d’exemplaires de blocs ?",
+      "explanation": "Plafond(520/128)=5 ; 5 × 2 = 10 exemplaires.",
+      "type": "number",
+      "answer": 10
+    },
+    {
+      "id": "q274",
+      "theme": "pannes",
+      "chapter": "hdfs",
+      "level": 2,
+      "prompt": "Deux copies d’un bloc sont sur deux machines du même rack. Quel changement réduit le risque commun ?",
+      "explanation": "La topologie peut réduire les pannes corrélées.",
+      "type": "qcm",
+      "options": [
+        "Augmenter la taille de bloc seulement",
+        "Déplacer le NameNode dans le rack",
+        "Placer au moins une copie dans un autre rack",
+        "Réduire à une copie"
+      ],
+      "correct": [
+        2
+      ]
+    },
+    {
+      "id": "q275",
+      "theme": "roles",
+      "chapter": "hdfs",
+      "level": 2,
+      "prompt": "Un DataNode n’envoie plus de heartbeat. Quel comportement est attendu après détection de son indisponibilité ?",
+      "explanation": "Le NameNode surveille la disponibilité et coordonne la re-réplication si nécessaire.",
+      "type": "qcm",
+      "options": [
+        "Effacer toutes les métadonnées",
+        "Ne plus lui confier de nouvelles E/S et examiner la sous-réplication",
+        "Relancer systématiquement tous les Reducers",
+        "Convertir les blocs en documents"
+      ],
+      "correct": [
+        1
+      ]
+    },
+    {
+      "id": "q276",
+      "theme": "lecture",
+      "chapter": "hdfs",
+      "level": 2,
+      "prompt": "Ordonnez les grandes étapes de lecture HDFS.",
+      "explanation": "Le client consulte les métadonnées puis lit les données directement.",
+      "type": "order",
+      "steps": [
+        "Demander les métadonnées au NameNode",
+        "Obtenir les emplacements",
+        "Lire les blocs auprès des DataNodes",
+        "Fermer le flux"
+      ]
+    },
+    {
+      "id": "q277",
+      "theme": "ecriture",
+      "chapter": "hdfs",
+      "level": 2,
+      "prompt": "Ordonnez les grandes étapes d’une écriture HDFS réussie.",
+      "explanation": "Le pipeline transmet les paquets entre DataNodes ; les confirmations permettent de finaliser l’écriture.",
+      "type": "order",
+      "steps": [
+        "Demander la création au NameNode",
+        "Allouer les blocs et constituer le pipeline",
+        "Transmettre les paquets",
+        "Recevoir les accusés et fermer le flux"
+      ]
+    },
+    {
+      "id": "q278",
+      "theme": "locality",
+      "chapter": "hdfs",
+      "level": 2,
+      "prompt": "Un programme de 2 Mo doit filtrer un bloc de 400 Mo. Si les deux placements sont possibles, quel choix économise généralement le réseau ?",
+      "explanation": "La data locality rapproche le calcul des données et évite un transfert massif.",
+      "type": "qcm",
+      "options": [
+        "Déplacer le bloc vers le programme",
+        "Répliquer le programme comme bloc de données",
+        "Déplacer le programme vers le bloc",
+        "Faire transiter le bloc par le NameNode"
+      ],
+      "correct": [
+        2
+      ]
+    },
+    {
+      "id": "q279",
+      "theme": "cas",
+      "chapter": "mr",
+      "level": 2,
+      "prompt": "Les fragments « bleu vert » et « bleu bleu » sont traités par Word Count. Quel compteur pour bleu ?",
+      "explanation": "Les trois paires (bleu,1) sont regroupées puis additionnées.",
+      "type": "number",
+      "answer": 3
+    },
+    {
+      "id": "q280",
+      "theme": "pipeline",
+      "chapter": "mr",
+      "level": 2,
+      "prompt": "Pour calculer le montant total par produit, quelle paire est appropriée ?",
+      "explanation": "La clé est l’axe d’agrégation et la valeur est la quantité à sommer.",
+      "type": "qcm",
+      "options": [
+        "(produit, montant)",
+        "(ville, 1)",
+        "(montant, produit)",
+        "(produit, 1)"
+      ],
+      "correct": [
+        0
+      ]
+    },
+    {
+      "id": "q281",
+      "theme": "splits",
+      "chapter": "mr",
+      "level": 2,
+      "prompt": "Sous l’hypothèse un split de 128 MiB par Map, un fichier splittable de 260 MiB produit combien de Maps ?",
+      "explanation": "Plafond(260/128)=3.",
+      "type": "number",
+      "answer": 3
+    },
+    {
+      "id": "q282",
+      "theme": "shuffle",
+      "chapter": "mr",
+      "level": 3,
+      "prompt": "Quel calcul peut être pré-agrégé localement par un Combiner de même opération sans changer le résultat final ?",
+      "explanation": "Le minimum des minima égale le minimum global ; une moyenne naïve de moyennes peut être erronée.",
+      "type": "qcm",
+      "options": [
+        "Moyenne simple de moyennes de lots de tailles différentes",
+        "Dernière valeur reçue sans ordre garanti",
+        "Minimum des valeurs",
+        "Choix d’une valeur arbitraire"
+      ],
+      "correct": [
+        2
+      ]
+    },
+    {
+      "id": "q283",
+      "theme": "yarn",
+      "chapter": "mr",
+      "level": 2,
+      "prompt": "Quel composant YARN lance et surveille les allocations sur chaque machine ?",
+      "explanation": "NodeManager est l’agent local ; ResourceManager arbitre globalement.",
+      "type": "short",
+      "answers": [
+        "NodeManager",
+        "node manager",
+        "nodemanager"
+      ]
+    },
+    {
+      "id": "q284",
+      "theme": "cap",
+      "chapter": "nosql",
+      "level": 3,
+      "prompt": "Après une écriture confirmée sur A pendant une coupure, B renvoie l’ancienne valeur. Quelle garantie est compromise ?",
+      "explanation": "La lecture ne reflète pas l’écriture déjà confirmée : la linéarisabilité n’est pas satisfaite.",
+      "type": "qcm",
+      "options": [
+        "Cohérence forte au sens CAP",
+        "Atomicité de toute transaction nécessairement",
+        "Durabilité de toutes les données",
+        "Existence de toute réplication"
+      ],
+      "correct": [
+        0
+      ]
+    },
+    {
+      "id": "q285",
+      "theme": "familles",
+      "chapter": "nosql",
+      "level": 2,
+      "prompt": "On souhaite lire les mesures d’une machine durant un intervalle précis, dans une partition bien définie. Quel modèle étudié convient naturellement ?",
+      "explanation": "Cassandra organise les lignes par partition et clé de clustering pour un accès ciblé.",
+      "type": "qcm",
+      "options": [
+        "Graphe seul",
+        "Clé–valeur avec une clé aléatoire par mesure",
+        "Document sans organisation des accès",
+        "Colonnes larges"
+      ],
+      "correct": [
+        3
+      ]
+    },
+    {
+      "id": "q286",
+      "theme": "crud",
+      "chapter": "nosql",
+      "level": 2,
+      "prompt": "Complétez l’opérateur « supérieur ou égal » : db.items.find({cost:{___:30}})",
+      "explanation": "$gte inclut la borne 30, contrairement à $gt.",
+      "type": "short",
+      "answers": [
+        "$gte"
+      ]
+    },
+    {
+      "id": "q287",
+      "theme": "decision",
+      "chapter": "intro",
+      "level": 3,
+      "prompt": "Une alerte est générée correctement mais aucun effet de l’intervention n’est mesuré. Quelle étape manque pour établir sa valeur ?",
+      "explanation": "La chaîne de valeur se termine par l’effet observé ; la mesure seule ne prouve pas l’utilité de la décision.",
+      "type": "qcm",
+      "options": [
+        "Augmenter le volume des données",
+        "Observer le résultat de l’action",
+        "Remplacer toutes les mesures par des logs",
+        "Répliquer l’alerte trois fois"
+      ],
+      "correct": [
+        1
+      ]
+    },
+    {
+      "id": "q288",
+      "theme": "dimension",
+      "chapter": "intro",
+      "level": 2,
+      "prompt": "Un débit de 4 Mo/s doit être absorbé avec une marge de 25 %. Quel débit cible en Mo/s ?",
+      "explanation": "4 × 1,25 = 5 Mo/s. La marge concerne ici le débit et non le stockage.",
+      "type": "number",
+      "answer": 5
+    },
+    {
+      "id": "q289",
+      "theme": "qualite",
+      "chapter": "intro",
+      "level": 2,
+      "prompt": "Une base contient beaucoup de données mais leurs horodatages sont parfois incohérents. Quel V est directement concerné ?",
+      "explanation": "La véracité décrit la qualité et la fiabilité ; un grand volume ne corrige pas les anomalies.",
+      "type": "qcm",
+      "options": [
+        "Volume",
+        "Variété",
+        "Vélocité",
+        "Véracité"
+      ],
+      "correct": [
+        3
+      ]
+    },
+    {
+      "id": "q290",
+      "theme": "echelle",
+      "chapter": "intro",
+      "level": 3,
+      "prompt": "Une opération ne peut être répartie entre les machines. Quelle prudence s’impose avant un scale-out ?",
+      "explanation": "La parallélisation et la distribution effectives conditionnent le gain.",
+      "type": "qcm",
+      "options": [
+        "Supposer un gain linéaire garanti",
+        "Assimiler les copies aux tâches parallèles",
+        "Mesurer le gain car l’opération peut rester limitée par un nœud",
+        "Ignorer le réseau"
+      ],
+      "correct": [
+        2
+      ]
+    },
+    {
+      "id": "q291",
+      "theme": "modes",
+      "chapter": "intro",
+      "level": 2,
+      "prompt": "Une analyse des ventes de la semaine peut attendre la nuit. Quel choix est cohérent avec le délai ?",
+      "explanation": "Le batch convient à un calcul sur des données accumulées sans exigence de réponse immédiate.",
+      "type": "qcm",
+      "options": [
+        "Streaming obligatoire pour toute donnée volumineuse",
+        "Batch sur les données accumulées",
+        "Suppression de la rétention",
+        "Traitement par le NameNode"
+      ],
+      "correct": [
+        1
+      ]
+    },
+    {
+      "id": "q292",
+      "theme": "hadoop",
+      "chapter": "hdfs",
+      "level": 2,
+      "prompt": "Une équipe veut simuler plusieurs daemons Hadoop sur une seule machine avec Docker. Que représente cette installation ?",
+      "explanation": "Les conteneurs simulent les rôles distribués sans multiplier les machines physiques.",
+      "type": "qcm",
+      "options": [
+        "Plusieurs services communicants sur un seul hôte physique",
+        "Un cluster réellement réparti entre plusieurs hôtes physiques",
+        "Une JVM unique sans HDFS",
+        "Un remplacement de YARN par les images Docker"
+      ],
+      "correct": [
+        0
+      ]
+    },
+    {
+      "id": "q293",
+      "theme": "blocs",
+      "chapter": "hdfs",
+      "level": 2,
+      "prompt": "Un fichier de 130 MiB avec blocs de 128 MiB et facteur 3 occupe combien de MiB de données répliquées, hors surcoûts ?",
+      "explanation": "130 × 3 = 390 MiB ; ne pas compter le dernier bloc comme plein.",
+      "type": "number",
+      "answer": 390
+    },
+    {
+      "id": "q294",
+      "theme": "roles",
+      "chapter": "hdfs",
+      "level": 3,
+      "prompt": "Le NameNode répond rapidement aux demandes de métadonnées mais un DataNode est saturé en lecture. Pourquoi le premier indicateur ne suffit-il pas ?",
+      "explanation": "Le débit réel dépend du transfert auprès des DataNodes. La réactivité du NameNode ne suffit pas à mesurer le flux utilisateur.",
+      "type": "open",
+      "criteria": [
+        "Distinguer métadonnées et transfert des blocs",
+        "Identifier le DataNode comme chemin des données",
+        "Proposer de mesurer la lecture réelle"
+      ]
+    },
+    {
+      "id": "q295",
+      "theme": "pannes",
+      "chapter": "hdfs",
+      "level": 2,
+      "prompt": "Une copie de chaque bloc reste lisible après une panne, mais la cible est trois. Quel diagnostic ?",
+      "explanation": "L’accessibilité et le respect du facteur de réplication sont deux propriétés distinctes.",
+      "type": "qcm",
+      "options": [
+        "Fichier forcément perdu",
+        "Données reconstructibles mais réplication insuffisante",
+        "Facteur cible atteint",
+        "Trois blocs supplémentaires ont été créés"
+      ],
+      "correct": [
+        1
+      ]
+    },
+    {
+      "id": "q296",
+      "theme": "meta",
+      "chapter": "hdfs",
+      "level": 2,
+      "prompt": "Dans HDFS HA avec QJM, quel rôle jouent les JournalNodes ?",
+      "explanation": "Les JournalNodes partagent les edits pour maintenir le Standby à jour.",
+      "type": "qcm",
+      "options": [
+        "Partager les modifications de métadonnées via un quorum",
+        "Héberger tous les blocs utilisateurs",
+        "Remplacer les Reducers",
+        "Fournir les slots Map"
+      ],
+      "correct": [
+        0
+      ]
+    },
+    {
+      "id": "q297",
+      "theme": "lecture",
+      "chapter": "hdfs",
+      "level": 2,
+      "prompt": "Quelle méthode ferme le flux de lecture HDFS après récupération des blocs ?",
+      "explanation": "Le client appelle close() à la fin de la lecture.",
+      "type": "short",
+      "answers": [
+        "close",
+        "close()"
+      ]
+    },
+    {
+      "id": "q298",
+      "theme": "ecriture",
+      "chapter": "hdfs",
+      "level": 2,
+      "prompt": "Quel objet du cours traite la DataQueue et demande l’allocation des blocs ?",
+      "explanation": "DataStreamer traite la file des paquets et organise le pipeline avec les emplacements obtenus.",
+      "type": "short",
+      "answers": [
+        "DataStreamer",
+        "datastreamer"
+      ]
+    },
+    {
+      "id": "q299",
+      "theme": "locality",
+      "chapter": "hdfs",
+      "level": 3,
+      "prompt": "Une Map a besoin d’un bloc disponible localement mais produit des paires pour plusieurs clés. Quel transfert peut rester nécessaire ?",
+      "explanation": "La locality économise les transferts d’entrée ; le Shuffle peut encore utiliser le réseau.",
+      "type": "qcm",
+      "options": [
+        "Transfert obligatoire du bloc local via le NameNode",
+        "Redistribution des sorties Map pendant le Shuffle",
+        "Réplication de chaque paire comme un bloc HDFS",
+        "Envoi de toutes les entrées vers un seul Mapper"
+      ],
+      "correct": [
+        1
+      ]
+    },
+    {
+      "id": "q300",
+      "theme": "config",
+      "chapter": "hdfs",
+      "level": 2,
+      "prompt": "Quel paramètre XML fixe le facteur de réplication par défaut des nouveaux fichiers HDFS ?",
+      "explanation": "dfs.replication est un paramètre de hdfs-site.xml ; fs.defaultFS définit l’URI du système de fichiers.",
+      "type": "short",
+      "answers": [
+        "dfs.replication"
+      ]
+    },
+    {
+      "id": "q301",
+      "theme": "pipeline",
+      "chapter": "mr",
+      "level": 2,
+      "prompt": "Pour compter les ventes par ville et par catégorie simultanément comme groupe, quelle clé est pertinente ?",
+      "explanation": "Une clé peut représenter le groupe recherché ; les deux attributs définissent ici l’axe de regroupement.",
+      "type": "qcm",
+      "options": [
+        "Le prix seul",
+        "Le numéro de Mapper",
+        "La valeur 1 seule",
+        "Le couple (ville, catégorie)"
+      ],
+      "correct": [
+        3
+      ]
+    },
+    {
+      "id": "q302",
+      "theme": "splits",
+      "chapter": "mr",
+      "level": 3,
+      "prompt": "Un fichier possède quatre blocs logiques, répliqués trois fois. Sous l’hypothèse un split par bloc logique, combien de Maps ?",
+      "explanation": "Les copies n’ajoutent pas de travail logique ; quatre splits créent quatre Maps dans l’hypothèse donnée.",
+      "type": "qcm",
+      "options": [
+        "12",
+        "3",
+        "4",
+        "1"
+      ],
+      "correct": [
+        2
+      ]
+    },
+    {
+      "id": "q303",
+      "theme": "shuffle",
+      "chapter": "mr",
+      "level": 2,
+      "prompt": "Un Combiner n’est pas lancé par le framework. Quel résultat doit rester correct ?",
+      "explanation": "Le Combiner est optionnel ; l’algorithme ne doit pas dépendre de son exécution.",
+      "type": "qcm",
+      "options": [
+        "Uniquement le nombre de blocs HDFS",
+        "Le résultat final du Reduce",
+        "Seulement le tri des sorties locales",
+        "Aucun résultat final"
+      ],
+      "correct": [
+        1
+      ]
+    },
+    {
+      "id": "q304",
+      "theme": "cas",
+      "chapter": "mr",
+      "level": 2,
+      "prompt": "Les ventes de deux fragments sont (A,15),(B,20) et (A,25),(B,5). Quel total de A ?",
+      "explanation": "Shuffle regroupe A:[15,25], Reduce somme 40.",
+      "type": "number",
+      "answer": 40
+    },
+    {
+      "id": "q305",
+      "theme": "yarn",
+      "chapter": "mr",
+      "level": 2,
+      "prompt": "Quel composant a une vision globale des ressources disponibles dans YARN ?",
+      "explanation": "ResourceManager arbitre le cluster ; les autres rôles ont une portée différente.",
+      "type": "qcm",
+      "options": [
+        "ApplicationMaster d’une application",
+        "NodeManager d’un nœud",
+        "Secondary NameNode",
+        "ResourceManager"
+      ],
+      "correct": [
+        3
+      ]
+    },
+    {
+      "id": "q306",
+      "theme": "limites",
+      "chapter": "mr",
+      "level": 3,
+      "prompt": "Pourquoi une succession de jobs MapReduce peut-elle être peu adaptée à une analyse interactive ?",
+      "explanation": "Chaque étape peut nécessiter ordonnancement et matérialisation des résultats ; le modèle est adapté au batch mais ces coûts gênent l’interactivité.",
+      "type": "open",
+      "criteria": [
+        "Identifier les coûts de démarrage",
+        "Identifier les intermédiaires disque",
+        "Relier ces coûts au délai interactif"
+      ]
+    },
+    {
+      "id": "q307",
+      "theme": "choix",
+      "chapter": "nosql",
+      "level": 2,
+      "prompt": "Une application exige des transactions sur des entités liées et de nombreuses jointures. Quelle conclusion est la plus rigoureuse ?",
+      "explanation": "Le modèle relationnel offre contraintes, jointures et transactions ; les choix dépendent des besoins.",
+      "type": "qcm",
+      "options": [
+        "NoSQL est toujours plus performant",
+        "Le relationnel est un candidat naturel à évaluer",
+        "SQL ne peut jamais être distribué",
+        "Les transactions sont exclusives à Redis"
+      ],
+      "correct": [
+        1
+      ]
+    },
+    {
+      "id": "q308",
+      "theme": "distribution",
+      "chapter": "nosql",
+      "level": 2,
+      "prompt": "Cinq partitions distinctes sont chacune stockées deux fois. Combien de copies de partitions existent ?",
+      "explanation": "5 × 2 = 10 copies ; il reste cinq partitions logiques.",
+      "type": "number",
+      "answer": 10
+    },
+    {
+      "id": "q309",
+      "theme": "cap",
+      "chapter": "nosql",
+      "level": 2,
+      "prompt": "Deux groupes de nœuds fonctionnent mais ne peuvent plus échanger de messages. Quel événement décrit cette situation ?",
+      "explanation": "P concerne la perte de communication, même lorsque les nœuds fonctionnent.",
+      "type": "qcm",
+      "options": [
+        "Défaillance de tous les disques",
+        "Checkpoint",
+        "Projection",
+        "Partition réseau"
+      ],
+      "correct": [
+        3
+      ]
+    },
+    {
+      "id": "q310",
+      "theme": "familles",
+      "chapter": "nosql",
+      "level": 3,
+      "prompt": "Une application utilise Redis pour les sessions et MongoDB pour les fiches. Quel avantage et quelle difficulté présente cette persistance polyglotte ?",
+      "explanation": "Le modèle est adapté à chaque opération, mais les échanges et la cohérence entre moteurs ajoutent du travail.",
+      "type": "open",
+      "criteria": [
+        "Associer chaque moteur à son accès dominant",
+        "Expliquer le bénéfice du choix spécialisé",
+        "Identifier les coûts d’intégration ou synchronisation"
+      ]
+    },
+    {
+      "id": "q311",
+      "theme": "redis",
+      "chapter": "nosql",
+      "level": 2,
+      "prompt": "Quelle commande Redis permet de consulter la durée de vie restante d’une clé de session ?",
+      "explanation": "TTL renseigne sur la durée restante, GET lit la valeur et DEL supprime la clé.",
+      "type": "short",
+      "answers": [
+        "TTL",
+        "ttl"
+      ]
+    },
+    {
+      "id": "q312",
+      "theme": "cassandra",
+      "chapter": "nosql",
+      "level": 2,
+      "prompt": "Dans PRIMARY KEY ((machine_id, jour), ts), que détermine ts ?",
+      "explanation": "ts est la clé de clustering ; (machine_id, jour) est la clé de partition.",
+      "type": "qcm",
+      "options": [
+        "L’ordre des mesures dans la partition",
+        "À lui seul le nœud responsable de toutes les mesures",
+        "Le nombre de réplicas",
+        "La durée de vie de la session"
+      ],
+      "correct": [
+        0
+      ]
+    },
+    {
+      "id": "q313",
+      "theme": "graphe",
+      "chapter": "nosql",
+      "level": 2,
+      "prompt": "Dans un graphe de transport, une relation peut-elle posséder des propriétés ?",
+      "explanation": "Le cours décrit des nœuds et relations explicites, pouvant chacun porter des propriétés.",
+      "type": "qcm",
+      "options": [
+        "Non, seuls les nœuds peuvent en avoir",
+        "Oui, mais seulement si elle devient un document BSON",
+        "Non, les relations ne possèdent pas de type",
+        "Oui, les relations peuvent porter des propriétés"
+      ],
+      "correct": [
+        3
+      ]
+    },
+    {
+      "id": "q314",
+      "theme": "document",
+      "chapter": "nosql",
+      "level": 2,
+      "prompt": "Quel élément illustre un type BSON supplémentaire par rapport au JSON strict ?",
+      "explanation": "BSON ajoute notamment Date et ObjectId ; ObjectId(...) n’est pas du JSON strict.",
+      "type": "qcm",
+      "options": [
+        "Un tableau JSON",
+        "Une chaîne de caractères",
+        "ObjectId",
+        "Un booléen"
+      ],
+      "correct": [
+        2
+      ]
+    },
+    {
+      "id": "q315",
+      "theme": "validation",
+      "chapter": "nosql",
+      "level": 2,
+      "prompt": "Quel mot-clé définit le type d’un champ dans $jsonSchema du cours ?",
+      "explanation": "bsonType fixe le type BSON ; required impose la présence.",
+      "type": "short",
+      "answers": [
+        "bsonType"
+      ]
+    },
+    {
+      "id": "q316",
+      "theme": "modelisation",
+      "chapter": "nosql",
+      "level": 2,
+      "prompt": "Les caractéristiques d’un objet sont petites, bornées et toujours lues avec lui. Quelle modélisation est naturelle ?",
+      "explanation": "L’imbrication rapproche les informations souvent consultées ensemble et permet une mise à jour atomique du document.",
+      "type": "qcm",
+      "options": [
+        "Embedding",
+        "Référencement obligatoire de chaque valeur",
+        "Graphe pour tous les attributs",
+        "Partition par horodatage"
+      ],
+      "correct": [
+        0
+      ]
+    },
+    {
+      "id": "q317",
+      "theme": "crud",
+      "chapter": "nosql",
+      "level": 2,
+      "prompt": "Complétez la méthode d’insertion de plusieurs documents en une commande : db.products.___([doc1,doc2])",
+      "explanation": "insertMany crée plusieurs documents en une commande.",
+      "type": "short",
+      "answers": [
+        "insertMany",
+        "insertMany()"
+      ]
+    },
+    {
+      "id": "q318",
+      "theme": "modif",
+      "chapter": "nosql",
+      "level": 2,
+      "prompt": "Un deleteOne avec un filtre qui correspond à trois documents peut supprimer au maximum combien de documents ?",
+      "explanation": "deleteOne supprime au plus un document correspondant. Le filtre ne change pas cette limite.",
+      "type": "number",
+      "answer": 1
+    },
+    {
+      "id": "q319",
+      "theme": "pages",
+      "chapter": "nosql",
+      "level": 2,
+      "prompt": "Pourquoi trier par _id avant de paginer ?",
+      "explanation": "Un ordre stable permet de définir des pages cohérentes à jeu de données inchangé.",
+      "type": "qcm",
+      "options": [
+        "Pour masquer tous les identifiants",
+        "Pour obtenir un ordre reproductible sur les données inchangées",
+        "Pour garantir une nouvelle copie de chaque document",
+        "Pour supprimer le coût de toute recherche"
+      ],
+      "correct": [
+        1
+      ]
+    },
+    {
+      "id": "q320",
+      "theme": "index",
+      "chapter": "nosql",
+      "level": 3,
+      "prompt": "Un index composé {brand:1,price:-1} existe. Pourquoi une requête sur price seul n’en bénéficie-t-elle pas nécessairement comme d’un index price ?",
+      "explanation": "L’ordre des champs structure les clés d’accès ; le préfixe conditionne les usages efficaces.",
+      "type": "qcm",
+      "options": [
+        "Le premier champ est brand et le préfixe compte",
+        "Le prix est obligatoirement absent de l’index",
+        "MongoDB interdit les tris sur price",
+        "Un index composé ne peut jamais servir à une recherche"
+      ],
+      "correct": [
+        0
+      ]
+    },
+    {
+      "id": "q321",
+      "theme": "dimension",
+      "chapter": "intro",
+      "level": 3,
+      "prompt": "Le service reçoit 18 Mo/s et annonce un objectif p95 de 4 s. Quelles mesures faut-il collecter pour évaluer séparément débit et réactivité ?",
+      "explanation": "Mesurer la quantité traitée par seconde et la distribution des délais. La capacité et la réplication concernent d’autres contraintes.",
+      "type": "multi",
+      "correct": [
+        0,
+        1
+      ],
+      "options": [
+        "Débit réellement absorbé lors d’une charge représentative",
+        "Distribution des latences de bout en bout",
+        "Taille du disque seule",
+        "Nombre de réplicas sans test de lecture"
+      ]
+    },
+    {
+      "id": "q322",
+      "theme": "qualite",
+      "chapter": "intro",
+      "level": 2,
+      "prompt": "Une chaîne de mesures alimente des décisions de maintenance. Quelles anomalies relèvent de la qualité des données ?",
+      "explanation": "Une unité incohérente et une valeur absente peuvent fausser l’interprétation. La croissance et l’ajout de capacité ne sont pas en eux-mêmes des défauts de qualité.",
+      "type": "multi",
+      "correct": [
+        0,
+        3
+      ],
+      "options": [
+        "Événement manquant",
+        "Croissance du nombre de capteurs à qualité inchangée",
+        "Ajout d’un serveur de stockage",
+        "Unité de mesure incohérente"
+      ]
+    },
+    {
+      "id": "q323",
+      "theme": "echelle",
+      "chapter": "intro",
+      "level": 3,
+      "prompt": "Une application est distribuée sur quatre nœuds. Quels phénomènes peuvent empêcher d’obtenir un débit quatre fois supérieur ?",
+      "explanation": "Le gain dépend du travail parallélisable, du réseau, de la coordination et de la répartition effective de la charge.",
+      "type": "multi",
+      "correct": [
+        0,
+        2,
+        3
+      ],
+      "options": [
+        "Une partition concentre la charge",
+        "Le nombre de nœuds est exactement quatre",
+        "Une partie du travail reste séquentielle",
+        "Des transferts et de la coordination entre nœuds"
+      ]
+    },
+    {
+      "id": "q324",
+      "theme": "roles",
+      "chapter": "hdfs",
+      "level": 2,
+      "prompt": "Parmi les opérations suivantes, lesquelles correspondent au rôle du NameNode ?",
+      "explanation": "Le NameNode gère les métadonnées et coordonne le stockage ; les DataNodes transportent les données et les tâches Map relèvent du calcul.",
+      "type": "multi",
+      "correct": [
+        1,
+        2
+      ],
+      "options": [
+        "Exécuter les fonctions Map",
+        "Gérer l’espace de noms HDFS",
+        "Indiquer où sont les blocs",
+        "Servir directement le flux de tous les blocs au client"
+      ]
+    },
+    {
+      "id": "q325",
+      "theme": "pannes",
+      "chapter": "hdfs",
+      "level": 3,
+      "prompt": "Après une panne de DataNode, quelles conditions sont nécessaires pour pouvoir reconstituer un fichier complet à partir des copies ?",
+      "explanation": "Il suffit, du point de vue des blocs, d’une copie lisible pour chaque bloc, avec un chemin d’accès et les métadonnées nécessaires. Une sous-réplication peut subsister.",
+      "type": "multi",
+      "correct": [
+        0,
+        1
+      ],
+      "options": [
+        "Disposer d’au moins une copie lisible de chaque bloc",
+        "Pouvoir localiser les copies via les métadonnées nécessaires",
+        "Avoir restauré impérativement toutes les copies cibles avant toute lecture",
+        "Disposer d’une Map active par réplica"
+      ]
+    },
+    {
+      "id": "q326",
+      "theme": "meta",
+      "chapter": "hdfs",
+      "level": 2,
+      "prompt": "Dans l’architecture HDFS HA présentée en cours, quelles affirmations sont correctes ?",
+      "explanation": "Le basculement concerne les NameNodes Active et Standby ; QJM partage les edits, pas les données utilisateurs.",
+      "type": "multi",
+      "correct": [
+        0,
+        3
+      ],
+      "options": [
+        "Les JournalNodes partagent les modifications de métadonnées",
+        "Le Secondary NameNode est automatiquement le serveur de failover",
+        "Les JournalNodes remplacent le stockage des blocs",
+        "Le Standby peut prendre le rôle Active"
+      ]
+    },
+    {
+      "id": "q327",
+      "theme": "config",
+      "chapter": "hdfs",
+      "level": 2,
+      "prompt": "Quelles commandes manipulent des fichiers dans HDFS, sans transfert vers ou depuis le système de fichiers local ?",
+      "explanation": "cp et mv concernent ici des chemins HDFS. put et get transfèrent entre le système local et HDFS.",
+      "type": "multi",
+      "correct": [
+        2,
+        3
+      ],
+      "options": [
+        "hdfs dfs -put a.txt /b",
+        "hdfs dfs -get /a ./",
+        "hdfs dfs -cp /a /b",
+        "hdfs dfs -mv /a /b"
+      ]
+    },
+    {
+      "id": "q328",
+      "theme": "shuffle",
+      "chapter": "mr",
+      "level": 3,
+      "prompt": "Quelles opérations sont adaptées à une pré-agrégation locale par Combiner de même nature que la réduction globale ?",
+      "explanation": "Somme et maximum se combinent naturellement ; le comptage local peut être sommé. La moyenne naïve ne préserve pas les effectifs.",
+      "type": "multi",
+      "correct": [
+        1,
+        2,
+        3
+      ],
+      "options": [
+        "Moyenne simple de moyennes locales de tailles différentes",
+        "Somme",
+        "Maximum",
+        "Comptage par somme de compteurs locaux"
+      ]
+    },
+    {
+      "id": "q329",
+      "theme": "yarn",
+      "chapter": "mr",
+      "level": 2,
+      "prompt": "Quelles responsabilités relèvent de YARN et de ses composants ?",
+      "explanation": "YARN gère les ressources et la coordination des applications. HDFS gère les copies de blocs.",
+      "type": "multi",
+      "correct": [
+        0,
+        1,
+        2
+      ],
+      "options": [
+        "Arbitrer les ressources globales",
+        "Lancer et surveiller les allocations sur les nœuds",
+        "Suivre les tâches d’une application via son ApplicationMaster",
+        "Gérer le facteur de réplication des blocs"
+      ]
+    },
+    {
+      "id": "q330",
+      "theme": "cap",
+      "chapter": "nosql",
+      "level": 3,
+      "prompt": "Une coupure réseau isole deux groupes de réplicas. Quelles affirmations sont défendables ?",
+      "explanation": "CAP concerne le comportement des opérations pendant la partition. La cohérence forte se distingue de la cohérence des contraintes ACID.",
+      "type": "multi",
+      "correct": [
+        0,
+        3
+      ],
+      "options": [
+        "Une lecture ancienne après une écriture confirmée peut violer la cohérence forte",
+        "C et A sont toujours compatibles pendant la coupure",
+        "Le C de CAP désigne exactement les contraintes d’intégrité ACID",
+        "Des nœuds peuvent rester actifs sans pouvoir communiquer"
+      ]
+    },
+    {
+      "id": "q331",
+      "theme": "modelisation",
+      "chapter": "nosql",
+      "level": 3,
+      "prompt": "Quelles caractéristiques favorisent généralement le référencement plutôt que l’imbrication dans un seul document ?",
+      "explanation": "Les références conviennent aux entités autonomes, partagées ou non bornées. Les petites informations lues ensemble favorisent l’imbrication.",
+      "type": "multi",
+      "correct": [
+        0,
+        2,
+        3
+      ],
+      "options": [
+        "Des éléments régulièrement filtrés ou paginés indépendamment",
+        "Un petit objet stable toujours lu avec son parent",
+        "Une liste susceptible de croître sans borne",
+        "Une entité partagée entre plusieurs parents et modifiée souvent"
+      ]
+    },
+    {
+      "id": "q332",
+      "theme": "index",
+      "chapter": "nosql",
+      "level": 3,
+      "prompt": "Après avoir créé un index, quelles vérifications et précautions sont pertinentes ?",
+      "explanation": "Un index est une option d’accès et a un coût. Il faut vérifier la charge et le plan effectivement choisi.",
+      "type": "multi",
+      "correct": [
+        1,
+        2,
+        3
+      ],
+      "options": [
+        "Supposer que l’index sera toujours utilisé",
+        "Consulter le plan et les statistiques d’exécution",
+        "Mesurer le coût des écritures",
+        "Vérifier que l’ordre des champs convient aux filtres et tris"
+      ]
+    },
+    {
+      "id": "q333",
+      "theme": "decision",
+      "chapter": "intro",
+      "level": 3,
+      "prompt": "Un capteur détecte une température élevée, mais le système déclenche une intervention sans vérifier le contexte ni la fraîcheur de la mesure. Expliquez comment améliorer cette chaîne de décision.",
+      "explanation": "Interpréter la mesure dans son contexte et contrôler sa fiabilité avant de décider. Mesurer ensuite l’effet de l’action pour évaluer sa valeur.",
+      "type": "open",
+      "criteria": [
+        "Distinguer mesure brute et information contextualisée",
+        "Vérifier fraîcheur et qualité",
+        "Relier décision à une action et un effet observable"
+      ]
+    },
+    {
+      "id": "q334",
+      "theme": "dimension",
+      "chapter": "intro",
+      "level": 3,
+      "prompt": "Deux architectures ont le même débit et la même capacité. La première a un p95 mesuré, la seconde n’a qu’une latence moyenne. Expliquez pourquoi la comparaison est insuffisante.",
+      "explanation": "Une moyenne ne révèle pas les délais d’une fraction des requêtes. Il faut comparer le même indicateur de bout en bout, sous une charge représentative.",
+      "type": "open",
+      "criteria": [
+        "Distinguer moyenne et p95",
+        "Identifier le manque de mesure comparable",
+        "Proposer un test de charge et de latence homogène"
+      ]
+    },
+    {
+      "id": "q335",
+      "theme": "blocs",
+      "chapter": "hdfs",
+      "level": 3,
+      "prompt": "Un collègue veut conserver une collection de très nombreux petits fichiers HDFS et pense que chaque fichier occupe nécessairement un bloc complet de 128 MiB. Corrigez ce raisonnement et identifiez le coût à examiner.",
+      "explanation": "Le dernier bloc n’occupe que sa taille utile ; de nombreux petits fichiers peuvent toutefois multiplier les métadonnées. Les grands blocs réduisent cet overhead pour les grands fichiers.",
+      "type": "open",
+      "criteria": [
+        "Distinguer taille de bloc et taille utile",
+        "Expliquer que les métadonnées représentent fichiers et blocs",
+        "Identifier le coût de nombreux objets de métadonnées"
+      ]
+    },
+    {
+      "id": "q336",
+      "theme": "lecture",
+      "chapter": "hdfs",
+      "level": 3,
+      "prompt": "Le client connaît plusieurs emplacements d’un bloc HDFS. Justifiez le choix d’une copie proche, sans supposer que toute lecture sera locale.",
+      "explanation": "Le client privilégie les copies proches, voire locales. Une copie distante peut être nécessaire si les autres ne sont pas disponibles ; la proximité limite les transferts.",
+      "type": "open",
+      "criteria": [
+        "Mentionner les réplicas disponibles",
+        "Expliquer la préférence de proximité",
+        "Relier au trafic réseau et au débit"
+      ]
+    },
+    {
+      "id": "q337",
+      "theme": "ecriture",
+      "chapter": "hdfs",
+      "level": 3,
+      "prompt": "Le client appelle close() alors qu’un paquet reste en attente d’accusé. Expliquez pourquoi la fin de l’écriture ne doit pas être annoncée immédiatement.",
+      "explanation": "Les derniers paquets doivent être transmis et acquittés ; en cas de panne, la reprise est nécessaire. Le client signale ensuite la fin au NameNode.",
+      "type": "open",
+      "criteria": [
+        "Identifier les paquets non acquittés",
+        "Expliquer la nécessité de confirmation",
+        "Relier la fin de l’écriture au signalement au NameNode"
+      ]
+    },
+    {
+      "id": "q338",
+      "theme": "locality",
+      "chapter": "hdfs",
+      "level": 3,
+      "prompt": "Une architecture place toutes les Maps sur une machine centrale car le programme y est déjà installé. Analysez ce choix pour des fichiers répartis sur des nœuds.",
+      "explanation": "La centralisation peut déplacer beaucoup de données et créer un goulot. Le placement près des blocs économise le réseau, sous réserve des ressources disponibles.",
+      "type": "open",
+      "criteria": [
+        "Identifier les transferts de blocs potentiels",
+        "Expliquer le principe de data locality",
+        "Mentionner les contraintes de placement ou de ressources"
+      ]
+    },
+    {
+      "id": "q339",
+      "theme": "splits",
+      "chapter": "mr",
+      "level": 3,
+      "prompt": "Deux fichiers ont la même taille mais l’un est découpé en plusieurs unités de travail et l’autre en une seule. Peut-on déduire le nombre de Maps uniquement de la taille HDFS ?",
+      "explanation": "Le nombre de Maps dépend des unités logiques produites. Une taille de bloc identique ne garantit pas le même découpage pour toutes les entrées.",
+      "type": "open",
+      "criteria": [
+        "Distinguer bloc et InputSplit",
+        "Relier les Maps aux splits",
+        "Préciser les hypothèses d’InputFormat et de découpage"
+      ]
+    },
+    {
+      "id": "q340",
+      "theme": "choix",
+      "chapter": "nosql",
+      "level": 3,
+      "prompt": "Une université veut gérer les inscriptions avec contraintes d’intégrité et consulter des fiches d’équipement à attributs variables. Justifiez pourquoi un seul type de base n’est pas une obligation.",
+      "explanation": "Le relationnel convient naturellement aux inscriptions et le modèle documentaire aux fiches évolutives. Plusieurs moteurs peuvent coexister mais exigent coordination et maintenance.",
+      "type": "open",
+      "criteria": [
+        "Identifier les besoins de contraintes et jointures",
+        "Identifier le besoin documentaire",
+        "Discuter le coût de combinaison de moteurs"
+      ]
+    },
+    {
+      "id": "q341",
+      "theme": "roles",
+      "chapter": "hdfs",
+      "level": 2,
+      "prompt": "Ordonnez les actions suivant l’indisponibilité détectée d’un DataNode, jusqu’au retour vers le facteur cible.",
+      "explanation": "Le NameNode détecte la perte de communication, écarte le nœud et coordonne la restauration des copies nécessaires.",
+      "type": "order",
+      "steps": [
+        "Constater l’absence prolongée de heartbeat",
+        "Marquer le nœud indisponible",
+        "Identifier les blocs sous-répliqués",
+        "Organiser la re-réplication sur des nœuds disponibles"
+      ]
+    },
+    {
+      "id": "q342",
+      "theme": "pipeline",
+      "chapter": "mr",
+      "level": 2,
+      "prompt": "Ordonnez les transformations d’un job qui compte les événements par catégorie.",
+      "explanation": "La fonction Map produit les paires ; Shuffle/Sort rassemble les valeurs d’une clé ; Reduce calcule le résultat.",
+      "type": "order",
+      "steps": [
+        "Découper l’entrée en unités de travail",
+        "Émettre des paires (catégorie, 1)",
+        "Redistribuer et regrouper les valeurs par catégorie",
+        "Additionner les valeurs pour chaque catégorie"
+      ]
+    },
+    {
+      "id": "q343",
+      "theme": "yarn",
+      "chapter": "mr",
+      "level": 2,
+      "prompt": "Dans le scénario MRv1 du cours, ordonnez les étapes d’un job.",
+      "explanation": "Le JobTracker reçoit le job puis planifie et suit les tâches exécutées par les TaskTrackers.",
+      "type": "order",
+      "steps": [
+        "Placer les données d’entrée dans HDFS",
+        "Soumettre le job au JobTracker",
+        "Choisir les TaskTrackers en tenant compte des données",
+        "Exécuter les tâches et remonter leur état"
+      ]
+    },
+    {
+      "id": "q344",
+      "theme": "redis",
+      "chapter": "nosql",
+      "level": 2,
+      "prompt": "Ordonnez les étapes d’une session Web qui utilise une clé Redis.",
+      "explanation": "Le navigateur transporte l’identifiant ; le serveur récupère l’état en accédant à la clé Redis.",
+      "type": "order",
+      "steps": [
+        "Créer un identifiant de session difficile à deviner",
+        "Enregistrer l’état associé à la clé avec une durée de vie",
+        "Recevoir l’identifiant lors d’une nouvelle requête",
+        "Retrouver la valeur correspondant à la clé"
+      ]
+    },
+    {
+      "id": "q345",
+      "theme": "config",
+      "chapter": "hdfs",
+      "level": 2,
+      "prompt": "Complétez la commande pour consulter le nombre de répertoires, fichiers et octets dans /data : hdfs dfs ___ -h /data",
+      "explanation": "count compte les répertoires, fichiers et octets ; -h utilise des unités lisibles.",
+      "type": "short",
+      "answers": [
+        "-count"
+      ]
+    },
+    {
+      "id": "q346",
+      "theme": "config",
+      "chapter": "hdfs",
+      "level": 2,
+      "prompt": "Quel paramètre de core-site.xml indique le système de fichiers par défaut ?",
+      "explanation": "fs.defaultFS définit l’URI du système de fichiers par défaut.",
+      "type": "short",
+      "answers": [
+        "fs.defaultFS"
+      ]
+    },
+    {
+      "id": "q347",
+      "theme": "ecriture",
+      "chapter": "hdfs",
+      "level": 2,
+      "prompt": "Quel flux reçoit le client pour écrire des données dans HDFS après une création réussie ?",
+      "explanation": "FSDataOutputStream fournit le flux d’écriture au client.",
+      "type": "short",
+      "answers": [
+        "FSDataOutputStream"
+      ]
+    },
+    {
+      "id": "q348",
+      "theme": "redis",
+      "chapter": "nosql",
+      "level": 2,
+      "prompt": "Complétez la commande pour supprimer une clé Redis avant son expiration : ___ session:A12",
+      "explanation": "DEL retire explicitement la clé, indépendamment de son TTL.",
+      "type": "short",
+      "answers": [
+        "DEL",
+        "del"
+      ]
+    },
+    {
+      "id": "q349",
+      "theme": "modif",
+      "chapter": "nosql",
+      "level": 2,
+      "prompt": "Quel champ de résultat indique combien de documents ont effectivement été modifiés par updateOne ?",
+      "explanation": "matchedCount renseigne les correspondances, modifiedCount les modifications effectives.",
+      "type": "short",
+      "answers": [
+        "modifiedCount"
+      ]
+    },
+    {
+      "id": "q350",
+      "theme": "index",
+      "chapter": "nosql",
+      "level": 2,
+      "prompt": "Le plan de recherche indique un parcours de la collection sans parcours d’index. Quel nom de plan présenté au cours correspond à cette situation ?",
+      "explanation": "COLLSCAN parcourt la collection ; IXSCAN parcourt des clés d’index.",
+      "type": "short",
+      "answers": [
+        "COLLSCAN",
+        "collscan"
+      ]
     }
   ],
   "cases": [
     {
       "id": 1,
       "title": "Usine connectée",
-      "desc": "Supervision de capteurs industriels : dimensionner et décider."
+      "desc": "Dimensionner la collecte et distinguer alerte immédiate et analyse historique.",
+      "tags": "Flux IoT · Débit · Rétention",
+      "art": "intro"
     },
     {
       "id": 2,
       "title": "Archives universitaires",
-      "desc": "Conservation et analyse batch des documents et journaux."
+      "desc": "Conserver des fichiers massifs et anticiper les pertes de nœuds.",
+      "tags": "HDFS · Blocs · Métadonnées",
+      "art": "hdfs"
     },
     {
       "id": 3,
       "title": "Boutique en ligne",
-      "desc": "Choisir les garanties et la représentation en fonction des opérations."
+      "desc": "Préserver les opérations critiques tout en assurant des accès adaptés.",
+      "tags": "CAP · ACID · Modèles",
+      "art": "nosql"
     },
     {
       "id": 4,
       "title": "Analyse des ventes",
-      "desc": "Suivre le calcul distribué et ses ressources."
+      "desc": "Construire le calcul par clé et organiser son exécution.",
+      "tags": "MapReduce · YARN",
+      "art": "mr"
+    },
+    {
+      "id": 5,
+      "title": "Imagerie médicale",
+      "desc": "Séparer les fichiers volumineux des fiches de consultation et évaluer les contraintes de service.",
+      "tags": "Stockage · Documents · Latence",
+      "art": "hdfs"
+    },
+    {
+      "id": 6,
+      "title": "Mobilité intelligente",
+      "desc": "Organiser les mesures et les relations du réseau de transport.",
+      "tags": "Streaming · Cassandra · Graphe",
+      "art": "intro"
+    },
+    {
+      "id": 7,
+      "title": "Incident dans un cluster",
+      "desc": "Diagnostiquer une panne de stockage sans confondre données et métadonnées.",
+      "tags": "Réplication · HA · Pipeline",
+      "art": "hdfs"
+    },
+    {
+      "id": 8,
+      "title": "Journaux d’accès Web",
+      "desc": "Transformer des traces en statistiques par URL et raisonner sur le réseau.",
+      "tags": "Map · Shuffle · Reduce",
+      "art": "mr"
+    },
+    {
+      "id": 9,
+      "title": "Supervision d’infrastructure",
+      "desc": "Évaluer des architectures candidates à partir de mesures reproductibles.",
+      "tags": "5 V · Dimensionnement · Résilience",
+      "art": "intro"
+    },
+    {
+      "id": 10,
+      "title": "Centre de calcul partagé",
+      "desc": "Répartir les tâches, analyser les ressources et les limites du traitement.",
+      "tags": "InputSplit · MRv1 · YARN",
+      "art": "mr"
+    },
+    {
+      "id": 11,
+      "title": "Catalogue évolutif",
+      "desc": "Organiser les produits et leurs avis puis vérifier les règles de qualité.",
+      "tags": "BSON · Validation · CRUD",
+      "art": "nosql"
+    },
+    {
+      "id": 12,
+      "title": "Accès au catalogue",
+      "desc": "Réduire le coût des lectures tout en interprétant les résultats des commandes.",
+      "tags": "Projection · Pagination · Index",
+      "art": "nosql"
     }
   ]
 };

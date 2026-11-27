@@ -1,0 +1,10 @@
+# Recette V4
+
+## Tests réellement exécutés
+- Neuf tests Node.js réussis : identifiants uniques, 34 thèmes couverts, réponses attendues et invalides pour les questions objectives, crédit partiel, formats numériques, critères des questions ouvertes, 100 examens blancs équilibrés, statistiques et présence des fichiers publics.
+- Comparaison structurée avec V3 : les 210 premières questions et les 34 fiches sont identiques ; moteur engine.js non modifié.
+- Comparaison des énoncés de la banque avec le sujet confidentiel disponible : aucune égalité textuelle normalisée constatée sur les 350 questions. Ceci ne garantit pas l'absence de proximité thématique.
+- Chromium, HTML autonome injecté en mémoire : 12 dossiers, ouverture d'un dossier et d'une question, 16 ateliers accessibles, un seul atelier visible à la fois, changement du placement et panne de rack, calcul des ventes, splits, Combiner, filtre MongoDB, réponse correcte au défi numérique et écriture dans un stockage simulé, thème sombre, concentration, examen blanc complet et ciblé, remise, 32 vues aux largeurs 390/768/1024/1440 px sans débordement global, pas d'erreur JavaScript durant ce parcours.
+
+## Limites
+La navigation vers des URL de test est bloquée dans l'environnement. Les captures sont produites avec Chromium à partir du véritable HTML, sans hébergement externe. Le stockage a été simulé ; sa persistance après fermeture/réouverture réelle du navigateur doit être vérifiée sur le domaine GitHub Pages. Le CV externe et le déploiement n'ont pas été testés. Les ateliers ne sont pas des moteurs Hadoop/MongoDB. Les questions ouvertes sont autoévaluées. Les dossiers proposent des données au niveau des questions autonomes, pas un jeu de données commun à toutes. La personnalisation repose sur l'historique local et des heuristiques, non une estimation psychométrique. Les fiches V3 sont préservées et illustrées, pas réécrites intégralement. Les tests de format et de moteur ne garantissent pas une relecture scientifique humaine exhaustive, ni la conformité WCAG complète.
