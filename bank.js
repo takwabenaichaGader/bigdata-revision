@@ -47,7 +47,8 @@ window.BIGDATA = {
       "objective": "Relier une mesure à une décision justifiée.",
       "example": "Un opérateur reçoit une température ancienne : il vérifie l'heure de mesure avant de décider.",
       "pitfall": "Une anomalie n'est pas une panne certaine.",
-      "hint": "Quel est le besoin de décision et quelle preuve manque ?"
+      "hint": "Quel est le besoin de décision et quelle preuve manque ?",
+      "method": "Identifier la mesure, contrôler sa fraîcheur et son contexte, formuler une décision, puis définir un indicateur pour en vérifier l’effet."
     },
     {
       "chapter": "intro",
@@ -58,7 +59,8 @@ window.BIGDATA = {
       "objective": "Quantifier les contraintes de débit, stockage et délai séparément.",
       "example": "20 Mo/s × 86 400 s = 1,728 To par jour en unités décimales.",
       "pitfall": "Un bon débit ne garantit pas un p95 acceptable.",
-      "hint": "Identifiez la grandeur cherchée, ses unités et la durée concernée."
+      "hint": "Identifiez la grandeur cherchée, ses unités et la durée concernée.",
+      "method": "Calculer d’abord le débit (messages/s × octets/message), convertir les unités, multiplier par la durée, puis appliquer la réplication et la marge si demandées. Vérifier séparément le p95."
     },
     {
       "chapter": "intro",
@@ -69,7 +71,8 @@ window.BIGDATA = {
       "objective": "Identifier les 5 V à partir de contraintes mesurables.",
       "example": "Un capteur muet doit être signalé comme absent et non remplacé arbitrairement par 0.",
       "pitfall": "Une valeur ancienne exacte peut être inutile pour une alerte.",
-      "hint": "Distinguez le sens, la fraîcheur et la complétude des mesures."
+      "hint": "Distinguez le sens, la fraîcheur et la complétude des mesures.",
+      "method": "Associer chaque difficulté à un V à partir d’un indice observable. Distinguer absence, zéro, retard et erreur de mesure."
     },
     {
       "chapter": "intro",
@@ -80,7 +83,8 @@ window.BIGDATA = {
       "objective": "Distinguer capacité, distribution et redondance.",
       "example": "Deux nœuds contiennent des partitions différentes ; copier chaque partition ailleurs améliore la résilience.",
       "pitfall": "La réplication n'est pas une sauvegarde historique.",
-      "hint": "Les nœuds contiennent-ils des données différentes ou des copies ?"
+      "hint": "Les nœuds contiennent-ils des données différentes ou des copies ?",
+      "method": "Repérer la ressource saturée ; déterminer si la charge est répartissable ; comparer scale-up et scale-out ; vérifier la résilience par une panne simulée."
     },
     {
       "chapter": "intro",
@@ -91,7 +95,8 @@ window.BIGDATA = {
       "objective": "Choisir un mode de traitement selon le délai.",
       "example": "Un bilan hebdomadaire utilise le batch ; une alerte en quelques secondes utilise un flux continu.",
       "pitfall": "Le streaming ne remplace pas tous les traitements batch.",
-      "hint": "Quel résultat doit être disponible, et à quel moment ?"
+      "hint": "Quel résultat doit être disponible, et à quel moment ?",
+      "method": "Partir du délai métier, distinguer le traitement d’un événement de celui d’un lot, puis justifier le mode choisi."
     },
     {
       "chapter": "hdfs",
@@ -102,7 +107,8 @@ window.BIGDATA = {
       "objective": "Associer chaque responsabilité au composant Hadoop.",
       "example": "Un fichier existe dans HDFS, mais le job attend des ressources : le stockage n'est pas la cause immédiate.",
       "pitfall": "HDFS ne planifie pas les tâches MapReduce.",
-      "hint": "Séparez stockage, ressources et calcul."
+      "hint": "Séparez stockage, ressources et calcul.",
+      "method": "Classer chaque opération : stocker (HDFS), allouer (YARN), traiter (MapReduce). Vérifier si elle implique données, ressources ou calcul."
     },
     {
       "chapter": "hdfs",
@@ -113,7 +119,8 @@ window.BIGDATA = {
       "objective": "Calculer les blocs logiques et le volume utile répliqué.",
       "example": "Un fichier de 260 MiB en blocs de 128 MiB donne 128 + 128 + 4 MiB.",
       "pitfall": "Le dernier bloc ne réserve pas nécessairement 128 MiB de données utiles.",
-      "hint": "Calculez d'abord le nombre de blocs en arrondissant au supérieur."
+      "hint": "Calculez d'abord le nombre de blocs en arrondissant au supérieur.",
+      "method": "Calculer le plafond taille/bloc séparément pour chaque fichier. Calculer la taille utile du dernier bloc, puis multiplier les blocs ou le volume par le facteur selon la grandeur demandée."
     },
     {
       "chapter": "hdfs",
@@ -124,7 +131,8 @@ window.BIGDATA = {
       "objective": "Distinguer chemin des métadonnées et chemin des données.",
       "example": "Le client consulte le NameNode puis ouvre un flux vers le DataNode.",
       "pitfall": "Le NameNode ne transporte pas les blocs utilisateur.",
-      "hint": "Qui connaît les emplacements et qui héberge les octets ?"
+      "hint": "Qui connaît les emplacements et qui héberge les octets ?",
+      "method": "Suivre deux chemins : métadonnées entre client et NameNode ; blocs entre client et DataNodes. Séparer les heartbeats des rapports de blocs."
     },
     {
       "chapter": "hdfs",
@@ -135,7 +143,8 @@ window.BIGDATA = {
       "objective": "Évaluer la disponibilité d'un fichier après perte de copies.",
       "example": "B1 est sur N1 et N2 ; B2 sur N2 et N3. La perte de N2 laisse les deux blocs disponibles.",
       "pitfall": "Deux copies sur un même rack ne protègent pas de toutes les pannes de rack.",
-      "hint": "Vérifiez chaque bloc et pas seulement le nombre de machines actives."
+      "hint": "Vérifiez chaque bloc et pas seulement le nombre de machines actives.",
+      "method": "Rayer les nœuds indisponibles, compter les copies survivantes bloc par bloc, vérifier l’accès à tous les blocs, puis comparer le nombre de copies au facteur cible."
     },
     {
       "chapter": "hdfs",
@@ -146,7 +155,8 @@ window.BIGDATA = {
       "objective": "Expliquer la persistance et la haute disponibilité des métadonnées.",
       "example": "FsImage fournit un état de référence ; EditLog décrit les changements à rejouer.",
       "pitfall": "Secondary NameNode et Standby NameNode ne sont pas synonymes.",
-      "hint": "Distinguez checkpoint et basculement."
+      "hint": "Distinguez checkpoint et basculement.",
+      "method": "Distinguer état de référence, journal de modifications, fusion en checkpoint et basculement HA. Demander ce qui reste disponible après une panne."
     },
     {
       "chapter": "hdfs",
@@ -157,7 +167,8 @@ window.BIGDATA = {
       "objective": "Reconstituer le chemin de lecture HDFS.",
       "example": "open() obtient les emplacements, read() lit les blocs depuis les DataNodes, close() termine le flux.",
       "pitfall": "Les blocs ne transitent pas par le NameNode.",
-      "hint": "Séparez le RPC de métadonnées du flux de lecture."
+      "hint": "Séparez le RPC de métadonnées du flux de lecture.",
+      "method": "Partir du nom du fichier, identifier le RPC de métadonnées, choisir une copie proche, suivre les lectures de blocs dans leur ordre logique et fermer le flux."
     },
     {
       "chapter": "hdfs",
@@ -168,7 +179,8 @@ window.BIGDATA = {
       "objective": "Expliquer le pipeline et les accusés de réception.",
       "example": "Un paquet envoyé à N1 est transmis à N2 puis N3 ; il reste en attente tant que les confirmations manquent.",
       "pitfall": "Un paquet transmis n'est pas nécessairement confirmé.",
-      "hint": "Suivez l'envoi, puis les accusés en sens inverse."
+      "hint": "Suivez l'envoi, puis les accusés en sens inverse.",
+      "method": "Séparer la création du fichier, la mise en file des paquets, la formation du pipeline, les accusés de réception et la clôture. Suivre ce qui reste en attente en cas de panne."
     },
     {
       "chapter": "hdfs",
@@ -179,7 +191,8 @@ window.BIGDATA = {
       "objective": "Choisir le placement du calcul et le mode de déploiement.",
       "example": "Un programme de 100 Ko peut être envoyé au nœud qui héberge 2 Go de données.",
       "pitfall": "Un cluster Docker sur un poste ne représente pas plusieurs machines physiques.",
-      "hint": "Comparez le volume déplacé et le mode d'exécution."
+      "hint": "Comparez le volume déplacé et le mode d'exécution.",
+      "method": "Comparer le coût du mouvement du programme et des données ; privilégier un emplacement proche du bloc ; distinguer machine physique et processus Hadoop."
     },
     {
       "chapter": "hdfs",
@@ -190,7 +203,8 @@ window.BIGDATA = {
       "objective": "Interpréter les commandes et paramètres HDFS.",
       "example": "hdfs dfs -get /data/a.txt ./ copie le fichier vers le dossier local.",
       "pitfall": "-put et -get ont des directions inverses.",
-      "hint": "Repérez d'abord si la source et la destination sont locales ou HDFS."
+      "hint": "Repérez d'abord si la source et la destination sont locales ou HDFS.",
+      "method": "Repérer le sens du transfert et le chemin source/destination. Distinguer réglage du système de fichiers par défaut et facteur de réplication."
     },
     {
       "chapter": "mr",
@@ -201,7 +215,8 @@ window.BIGDATA = {
       "objective": "Suivre la transformation d'enregistrements en résultats par clé.",
       "example": "Une ligne de vente devient (ville, prix), puis les valeurs de chaque ville sont additionnées.",
       "pitfall": "Map ne calcule pas forcément le résultat global.",
-      "hint": "Quelle est la clé de regroupement et quelle valeur transporter ?"
+      "hint": "Quelle est la clé de regroupement et quelle valeur transporter ?",
+      "method": "Définir la question métier, choisir clé et valeur, écrire quelques paires Map à la main, les regrouper par clé puis calculer la sortie Reduce."
     },
     {
       "chapter": "mr",
@@ -212,7 +227,8 @@ window.BIGDATA = {
       "objective": "Distinguer unité de stockage, tâche et capacité simultanée.",
       "example": "Un fichier splittable de 300 MiB avec splits de 128 MiB donne 3 tâches Map selon l'hypothèse simplifiée.",
       "pitfall": "Le facteur de réplication ne multiplie pas le nombre de Mappers.",
-      "hint": "Comptez les splits, pas les réplicas ni les ressources libres."
+      "hint": "Comptez les splits, pas les réplicas ni les ressources libres.",
+      "method": "Compter les unités de travail par fichier sous les hypothèses fournies. Distinguer le nombre de Maps créées du nombre exécutable simultanément."
     },
     {
       "chapter": "mr",
@@ -223,7 +239,8 @@ window.BIGDATA = {
       "objective": "Expliquer le regroupement et le coût du transfert.",
       "example": "Des paires (A,2) et (A,5) provenant de deux Maps convergent vers le même Reducer.",
       "pitfall": "Le Combiner est optionnel et doit préserver le résultat.",
-      "hint": "Suivez les clés identiques à travers les sorties Map."
+      "hint": "Suivez les clés identiques à travers les sorties Map.",
+      "method": "Regrouper les valeurs par clé, évaluer la charge de chaque Reducer, vérifier que la pré-agrégation conserve le résultat. En cas de clé chaude, étudier le salting et la recomposition (partie 2, 119–120)."
     },
     {
       "chapter": "mr",
@@ -234,7 +251,8 @@ window.BIGDATA = {
       "objective": "Choisir des couples adaptés à l'objectif métier.",
       "example": "Pour compter les visites par URL, émettre (URL,1) ; pour sommer des ventes, émettre (ville,prix).",
       "pitfall": "La valeur 1 compte des événements, pas des montants.",
-      "hint": "Que doit représenter le résultat pour chaque clé ?"
+      "hint": "Que doit représenter le résultat pour chaque clé ?",
+      "method": "Définir le filtre puis la mesure : comptage, somme ou moyenne. Pour une moyenne, conserver somme et effectif ; pour un classement global, comparer les résultats agrégés (partie 2, 130–133)."
     },
     {
       "chapter": "mr",
@@ -245,7 +263,8 @@ window.BIGDATA = {
       "objective": "Associer les responsabilités de MRv1 et YARN.",
       "example": "Le ResourceManager arbitre ; l'ApplicationMaster négocie et suit son application ; le NodeManager exécute localement.",
       "pitfall": "Un conteneur YARN est une allocation de ressources, pas nécessairement un conteneur Docker.",
-      "hint": "Le rôle est-il global, local au nœud ou propre à l'application ?"
+      "hint": "Le rôle est-il global, local au nœud ou propre à l'application ?",
+      "method": "Attribuer chaque responsabilité à son échelle : cluster, nœud ou application. Comparer la gestion rigide des slots à une allocation de ressources."
     },
     {
       "chapter": "mr",
@@ -256,7 +275,8 @@ window.BIGDATA = {
       "objective": "Identifier les workloads mal adaptés à MapReduce.",
       "example": "Un algorithme itératif répète des étapes et matérialise des résultats intermédiaires.",
       "pitfall": "Le calcul batch distribué ne garantit pas une faible latence.",
-      "hint": "Comparez le délai attendu avec les coûts de démarrage et d'E/S."
+      "hint": "Comparez le délai attendu avec les coûts de démarrage et d'E/S.",
+      "method": "Identifier le coût dominant : démarrage, transferts, disque ou répétition des étapes. Relier la sortie agrégée à la décision métier."
     },
     {
       "chapter": "nosql",
@@ -267,7 +287,8 @@ window.BIGDATA = {
       "objective": "Comparer SQL et NoSQL et distinguer ACID.",
       "example": "Une commande et une baisse de stock doivent réussir ensemble ou être annulées ensemble.",
       "pitfall": "NoSQL ne signifie pas absence de transactions ni de schéma.",
-      "hint": "Identifiez la garantie exacte attendue de l'opération."
+      "hint": "Identifiez la garantie exacte attendue de l'opération.",
+      "method": "Lister les opérations dominantes et les garanties attendues. Choisir un moteur pour chaque besoin et expliciter le coût d’une combinaison de moteurs."
     },
     {
       "chapter": "nosql",
@@ -278,7 +299,8 @@ window.BIGDATA = {
       "objective": "Analyser la charge, les partitions et leurs copies.",
       "example": "Un nœud limité à 1 200 requêtes/s reçoit 60 % des accès : plafond théorique global de 2 000 requêtes/s.",
       "pitfall": "Un cluster ne multiplie pas automatiquement le débit par le nombre de nœuds.",
-      "hint": "Repérez le nœud qui sature en premier."
+      "hint": "Repérez le nœud qui sature en premier.",
+      "method": "Distinguer partition logique, exemplaire physique et charge réelle. Repérer le nœud limitant avant de calculer un débit global."
     },
     {
       "chapter": "nosql",
@@ -289,7 +311,8 @@ window.BIGDATA = {
       "objective": "Justifier le compromis C/A pendant une coupure réseau.",
       "example": "A confirme une écriture, B ne reçoit pas la modification et répond avec une valeur ancienne.",
       "pitfall": "CAP n'est pas une règle permanente « deux lettres sur trois ».",
-      "hint": "Les nœuds communiquent-ils et la réponse est-elle à jour après l'écriture confirmée ?"
+      "hint": "Les nœuds communiquent-ils et la réponse est-elle à jour après l'écriture confirmée ?",
+      "method": "Décrire la coupure, l’écriture confirmée et la lecture suivante. Vérifier séparément la réponse disponible et sa cohérence ; ne pas confondre avec ACID."
     },
     {
       "chapter": "nosql",
@@ -300,7 +323,8 @@ window.BIGDATA = {
       "objective": "Choisir le modèle selon l'accès dominant.",
       "example": "Une session lue par identifiant, une fiche variable, des mesures par intervalle et des parcours de liens conduisent à des modèles différents.",
       "pitfall": "Un modèle adapté à une requête n'est pas universellement supérieur.",
-      "hint": "Identifiez si la requête porte sur une clé, un objet, une plage ou un chemin."
+      "hint": "Identifiez si la requête porte sur une clé, un objet, une plage ou un chemin.",
+      "method": "Partir du mode d’accès : clé connue, objet complet, intervalle dans une partition ou parcours de relations. Justifier le modèle selon cet accès."
     },
     {
       "chapter": "nosql",
@@ -311,7 +335,8 @@ window.BIGDATA = {
       "objective": "Comprendre les sessions, la lecture par clé et l'expiration.",
       "example": "SET session:Z \"actif\" EX 120 fixe une durée de vie de deux minutes.",
       "pitfall": "GET ne prolonge pas automatiquement le TTL.",
-      "hint": "Distinguez stockage, lecture, durée restante et suppression."
+      "hint": "Distinguez stockage, lecture, durée restante et suppression.",
+      "method": "Identifier la clé, la valeur et la durée d’expiration. Convertir les secondes si nécessaire et distinguer lire, créer et supprimer."
     },
     {
       "chapter": "nosql",
@@ -322,7 +347,8 @@ window.BIGDATA = {
       "objective": "Déterminer les clés de partition et de clustering.",
       "example": "PRIMARY KEY ((serre,jour),ts) regroupe une serre et un jour, puis ordonne les mesures par ts.",
       "pitfall": "Wide-column ne signifie pas une colonne par serveur.",
-      "hint": "Quelle clé identifie le groupe et laquelle ordonne ses lignes ?"
+      "hint": "Quelle clé identifie le groupe et laquelle ordonne ses lignes ?",
+      "method": "Identifier la requête dominante, choisir le groupe via la clé de partition et l’ordre via le clustering. Examiner la taille de la partition."
     },
     {
       "chapter": "nosql",
@@ -333,7 +359,8 @@ window.BIGDATA = {
       "objective": "Interpréter les nœuds, les relations et les motifs.",
       "example": "Un trajet suit plusieurs relations RELIE_À entre des gares.",
       "pitfall": "Une relation peut porter des propriétés ; elle n'est pas seulement un identifiant.",
-      "hint": "Quel est le point de départ et quelles relations suivent les chemins ?"
+      "hint": "Quel est le point de départ et quelles relations suivent les chemins ?",
+      "method": "Identifier les entités, les liens, leurs propriétés et le chemin demandé. Lire le motif de gauche à droite sans assimiler une relation à un simple attribut."
     },
     {
       "chapter": "nosql",
@@ -344,7 +371,8 @@ window.BIGDATA = {
       "objective": "Lire un document BSON et ses champs imbriqués.",
       "example": "{_id:9,specs:{ram:16}} contient un sous-document specs.",
       "pitfall": "Un identifiant numérique 9 n'est pas la chaîne \"9\".",
-      "hint": "Vérifiez la hiérarchie, le chemin du champ et le type."
+      "hint": "Vérifiez la hiérarchie, le chemin du champ et le type.",
+      "method": "Repérer champs, types, sous-documents et identifiant. Distinguer JSON textuel, représentation BSON et expression du shell."
     },
     {
       "chapter": "nosql",
@@ -355,7 +383,8 @@ window.BIGDATA = {
       "objective": "Distinguer présence, type et contrainte de valeur.",
       "example": "required:[\"price\"] impose sa présence ; minimum:0 impose une borne sur sa valeur numérique.",
       "pitfall": "Un schéma flexible peut tout de même imposer des règles.",
-      "hint": "Distinguez champ absent, mauvais type et valeur hors limite."
+      "hint": "Distinguez champ absent, mauvais type et valeur hors limite.",
+      "method": "Identifier les champs obligatoires, leurs types et les contraintes de valeur. Tester mentalement chaque contrainte sur un document candidat."
     },
     {
       "chapter": "nosql",
@@ -366,7 +395,8 @@ window.BIGDATA = {
       "objective": "Choisir entre imbrication et référence selon les accès.",
       "example": "De petites dimensions consultées avec leur produit sont imbriquées ; des avis nombreux et paginés sont référencés.",
       "pitfall": "Une référence MongoDB n'impose pas automatiquement une clé étrangère.",
-      "hint": "Évaluez croissance, fréquence de lecture conjointe et partage."
+      "hint": "Évaluez croissance, fréquence de lecture conjointe et partage.",
+      "method": "Examiner lecture conjointe, taille, croissance et fréquence des modifications. Justifier imbrication ou référence selon ces contraintes."
     },
     {
       "chapter": "nosql",
@@ -377,7 +407,8 @@ window.BIGDATA = {
       "objective": "Interpréter les filtres et les projections.",
       "example": "find({price:{$gte:30}},{_id:0,name:1}) filtre puis ne retourne que le nom.",
       "pitfall": "Le deuxième argument de find est une projection, pas un autre filtre.",
-      "hint": "Séparez critères de sélection et champs affichés."
+      "hint": "Séparez critères de sélection et champs affichés.",
+      "method": "Séparer filtre et projection ; appliquer le filtre à chaque document avant de retenir les champs. Ne compléter que le fragment demandé."
     },
     {
       "chapter": "nosql",
@@ -388,7 +419,8 @@ window.BIGDATA = {
       "objective": "Prévoir l'effet d'une mise à jour et lire son résultat.",
       "example": "Un stock de 10 modifié par $inc:{stock:-3} devient 7.",
       "pitfall": "matchedCount et modifiedCount peuvent différer.",
-      "hint": "Distinguez remplacement de valeur, variation et effet mesuré."
+      "hint": "Distinguez remplacement de valeur, variation et effet mesuré.",
+      "method": "Identifier les documents visés, l’opérateur et la nouvelle valeur. Distinguer documents trouvés, réellement modifiés et supprimés."
     },
     {
       "chapter": "nosql",
@@ -399,7 +431,8 @@ window.BIGDATA = {
       "objective": "Construire une pagination stable et interpréter le tri.",
       "example": "Avec trois résultats par page, la troisième page ignore six résultats.",
       "pitfall": "Sans ordre stable, les pages peuvent être incohérentes.",
-      "hint": "Déterminez l'ordre puis le nombre de résultats précédents."
+      "hint": "Déterminez l'ordre puis le nombre de résultats précédents.",
+      "method": "Fixer un ordre stable, calculer skip = (page − 1) × taille et appliquer limit. Vérifier la numérotation des pages."
     },
     {
       "chapter": "nosql",
@@ -410,7 +443,8 @@ window.BIGDATA = {
       "objective": "Choisir un index à partir d'un filtre et d'un tri.",
       "example": "Un index {brand:1,price:-1} peut servir à filtrer une marque et trier ses prix.",
       "pitfall": "Un index n'est ni gratuit en écriture ni garanti d'être utilisé.",
-      "hint": "Repérez le premier champ de l'index et les opérations dominantes."
+      "hint": "Repérez le premier champ de l'index et les opérations dominantes.",
+      "method": "Lire l’ordre des champs de l’index, comparer au filtre et au tri, puis vérifier le plan et les statistiques. Considérer aussi le coût des écritures."
     }
   ],
   "questions": [
@@ -557,10 +591,10 @@ window.BIGDATA = {
       "type": "qcm",
       "prompt": "Un serveur absorbe 90 Mo/s pour un besoin de 70 Mo/s, mais ne dispose que de 10 To pour 60 To requis. Quel verdict est défendable ?",
       "options": [
-        "Le serveur est validé si son CPU est puissant",
-        "La capacité n'a aucun effet si le débit est élevé",
+        "Le serveur peut être validé pour l’ensemble du besoin car son débit est suffisant",
+        "La marge de débit peut être comptabilisée comme une marge de stockage",
         "Le candidat est insuffisant malgré son débit satisfaisant",
-        "Le débit suffit à valider l'architecture"
+        "La validation dépend uniquement du p95, puisque le débit est satisfait"
       ],
       "correct": [
         2
@@ -824,10 +858,10 @@ window.BIGDATA = {
       "type": "qcm",
       "prompt": "Un ingénieur annonce que Hadoop et HDFS sont deux noms du même outil. Quelle correction apporter ?",
       "options": [
-        "Hadoop est uniquement un format de fichier",
-        "Hadoop est uniquement une base NoSQL",
-        "HDFS planifie toutes les ressources",
-        "HDFS est le composant de stockage de l'écosystème Hadoop"
+        "Hadoop désigne HDFS avec un facteur de réplication supérieur à un",
+        "Hadoop désigne le moteur MapReduce et HDFS en est un format de sortie",
+        "HDFS est la couche d’allocation des ressources de Hadoop",
+        "HDFS est le composant de stockage de l’écosystème Hadoop"
       ],
       "correct": [
         3
@@ -1040,10 +1074,10 @@ window.BIGDATA = {
       "type": "qcm",
       "prompt": "Un bloc est disponible sur le rack local et sur un rack distant. Quelle copie privilégier normalement pour la lecture ?",
       "options": [
-        "Celle dont le nom est le plus court",
-        "Les deux obligatoirement",
+        "La copie du nœud qui possède le moins de fichiers, quelle que soit sa distance",
+        "Les deux copies en parallèle pour chaque lecture",
         "La plus proche",
-        "La plus éloignée"
+        "La copie du rack distant afin de répartir les lectures, quelle que soit la topologie"
       ],
       "correct": [
         2
@@ -1692,10 +1726,10 @@ window.BIGDATA = {
       "type": "qcm",
       "prompt": "Un collègue veut doubler le nombre de Mappers en doublant uniquement le facteur de réplication. Quelle objection est correcte ?",
       "options": [
-        "Le nombre de Mappers est égal au nombre de Reducers",
-        "La réplication double la taille logique du fichier",
+        "Le nombre de Mappers dépend de la quantité de réplicas disponibles",
+        "Le nombre de tâches doit être recalculé sur le volume physique répliqué",
         "Le nombre de tâches dépend des splits, pas du nombre de copies",
-        "Chaque copie déclenche forcément un Mapper"
+        "Le framework crée une Map par exemplaire physique mais n’en exécute qu’une"
       ],
       "correct": [
         2
@@ -1927,9 +1961,9 @@ window.BIGDATA = {
       "type": "qcm",
       "prompt": "Pourquoi YARN remplace-t-il la logique des slots fixes ?",
       "options": [
-        "Pour supprimer HDFS",
-        "Pour interdire plusieurs frameworks",
-        "Pour remplacer toutes les tâches par des copies de blocs",
+        "Pour attribuer le même nombre de slots Map et Reduce à chaque machine",
+        "Pour regrouper les ressources et le suivi de tous les jobs dans un seul JobTracker",
+        "Pour réserver un ensemble permanent de ressources à chaque type de tâche",
         "Pour séparer la gestion globale et allouer des ressources plus dynamiquement"
       ],
       "correct": [
@@ -2232,10 +2266,10 @@ window.BIGDATA = {
       "type": "qcm",
       "prompt": "Un étudiant dit : « CAP oblige toujours à choisir deux lettres sur trois ». Quelle correction est la plus précise ?",
       "options": [
-        "Le choix concerne uniquement le stockage disque",
-        "Le compromis C/A apparaît lors d'une partition réseau pour les opérations concernées",
-        "CAP impose toujours de sacrifier la cohérence",
-        "CAP est synonyme d'ACID"
+        "C et A deviennent incompatibles dès que le système possède plusieurs réplicas",
+        "Le compromis C/A apparaît lors d’une partition réseau pour les opérations concernées",
+        "La cohérence doit toujours être sacrifiée en présence de réplication",
+        "Un système CP ne peut jamais fournir de réponses, même sans partition"
       ],
       "correct": [
         1
@@ -3002,10 +3036,10 @@ window.BIGDATA = {
       "type": "qcm",
       "prompt": "Après avoir ajouté un index, explain indique encore COLLSCAN. Quelle conclusion est correcte ?",
       "options": [
-        "La collection ne peut plus être lue",
-        "L'index a forcément été supprimé",
+        "COLLSCAN prouve que le filtre ne peut correspondre à aucun document",
+        "La création d’un index oblige à reconstruire la collection avant utilisation",
         "Le moteur peut choisir un autre plan ; il faut examiner les statistiques",
-        "Toutes les requêtes utilisent automatiquement le nouvel index"
+        "Le moteur doit obligatoirement choisir l’index dès que son champ figure dans le filtre"
       ],
       "correct": [
         2
@@ -3695,10 +3729,10 @@ window.BIGDATA = {
       "type": "qcm",
       "case": 2,
       "options": [
-        "Une transformation automatique des blocs en splits",
+        "Les blocs deviennent inutilisables même si leurs copies sont intactes",
         "Un état de l’espace de noms incomplet",
-        "Une multiplication du facteur de réplication",
-        "Une augmentation mécanique de la taille des fichiers"
+        "Les modifications depuis l’image sont récupérées intégralement par les heartbeats",
+        "La localisation des blocs suffit à reconstituer toutes les opérations sur les noms de fichiers"
       ],
       "correct": [
         1
@@ -3847,14 +3881,14 @@ window.BIGDATA = {
       "theme": "document",
       "chapter": "nosql",
       "level": 2,
-      "prompt": "Les fiches d’équipement ont des attributs différents selon le type d’appareil. Quelle représentation étudiée est naturelle ?",
+      "prompt": "Les fiches d’équipement ont des attributs différents selon le type d’appareil. On doit les rechercher par attribut et lire leurs caractéristiques ensemble. Quelle représentation étudiée est naturelle ?",
       "explanation": "Le document regroupe les attributs liés ; sa flexibilité permet des propriétés propres à la catégorie.",
       "type": "qcm",
       "case": 5,
       "options": [
-        "Clé–valeur seule sans accès aux attributs",
-        "Graphe uniquement pour enregistrer un prix",
-        "Partition temporelle imposée à chaque fiche",
+        "Clé–valeur avec accès uniquement par identifiant, malgré les recherches par attribut",
+        "Graphe centré sur les relations, même si les liens ne sont pas la requête dominante",
+        "Colonnes larges avec une partition temporelle, même si aucun accès temporel n’est demandé",
         "Document avec champs communs et sous-documents spécifiques"
       ],
       "correct": [
@@ -4183,9 +4217,9 @@ window.BIGDATA = {
       "type": "qcm",
       "case": 8,
       "options": [
-        "Impossibilité de répartir les données",
-        "Absence de toute reprise sur panne",
-        "Absence de paires clé-valeur",
+        "Le coût de réplication des données d’entrée uniquement",
+        "Le coût du calcul local seulement, indépendamment des intermédiaires",
+        "Le coût d’une unique lecture initiale, sans nouveau transfert",
         "Matérialisation intermédiaire et ordonnancement"
       ],
       "correct": [
@@ -5843,6 +5877,131 @@ window.BIGDATA = {
       "answers": [
         "COLLSCAN",
         "collscan"
+      ]
+    },
+    {
+      "id": "q351",
+      "chapter": "mr",
+      "theme": "shuffle",
+      "level": 3,
+      "type": "qcm",
+      "prompt": "Un traitement compte des trajets par zone. Une zone représente 72 % des paires Map ; les autres zones sont peu fréquentes. Un Reducer finit nettement plus tard que les autres. Quel diagnostic est le plus directement étayé ?",
+      "explanation": "La distribution des clés est déséquilibrée : toutes les valeurs de la zone dominante convergent vers le même Reducer. Ajouter des Reducers sans changer le regroupement ne répartit pas cette clé.",
+      "sourceOverride": "Chapitre 2 — Hadoop HDFS MapReduce, Partie 2 · diapositives 119",
+      "options": [
+        "Une réplication insuffisante des blocs HDFS",
+        "Un déséquilibre des clés (data skew)",
+        "Un nombre de splits nécessairement trop faible",
+        "Une absence certaine de Data locality"
+      ],
+      "correct": [
+        1
+      ],
+      "hint": "Comparez la charge portée par une clé à celle des autres clés."
+    },
+    {
+      "id": "q352",
+      "chapter": "mr",
+      "theme": "shuffle",
+      "level": 3,
+      "type": "open",
+      "prompt": "Les trajets de la zone A saturent un Reducer. Expliquez le principe du salting pour un comptage par zone et pourquoi une seconde agrégation est nécessaire.",
+      "explanation": "On répartit temporairement A entre des sous-clés, par exemple A_1 et A_2. Chaque sous-clé produit un comptage partiel. Une seconde agrégation retire le suffixe et additionne les résultats pour retrouver le total de A. Le découpage améliore potentiellement la répartition mais ajoute une étape.",
+      "sourceOverride": "Chapitre 2 — Hadoop HDFS MapReduce, Partie 2 · diapositives 119–120",
+      "criteria": [
+        "Identifier la clé dominante et la charge concentrée",
+        "Décrire les sous-clés temporaires et les comptages partiels",
+        "Expliquer la recomposition par clé initiale et le coût supplémentaire"
+      ]
+    },
+    {
+      "id": "q353",
+      "chapter": "mr",
+      "theme": "shuffle",
+      "level": 2,
+      "type": "number",
+      "prompt": "Après une première agrégation avec salting, A_1 compte 120 trajets, A_2 en compte 80 et A_3 en compte 100. Quel total pour la zone A après la seconde agrégation ?",
+      "explanation": "Les sous-clés représentent des groupes disjoints de la même zone : 120 + 80 + 100 = 300 trajets.",
+      "sourceOverride": "Chapitre 2 — Hadoop HDFS MapReduce, Partie 2 · diapositives 120",
+      "answer": 300
+    },
+    {
+      "id": "q354",
+      "chapter": "mr",
+      "theme": "cas",
+      "level": 3,
+      "type": "number",
+      "prompt": "Deux Mappers résument les distances des trajets d’une zone. Le premier a une somme de 18 km pour 3 trajets ; le second une somme de 10 km pour 2 trajets. Quelle distance moyenne globale en km ?",
+      "explanation": "On transporte les sommes et les effectifs, puis on calcule (18 + 10)/(3 + 2) = 5,6 km. La moyenne des moyennes locales (6 et 5) donnerait 5,5 km, résultat incorrect.",
+      "sourceOverride": "Chapitre 2 — Hadoop HDFS MapReduce, Partie 2 · diapositives 131",
+      "answer": 5.6
+    },
+    {
+      "id": "q355",
+      "chapter": "mr",
+      "theme": "cas",
+      "level": 2,
+      "type": "qcm",
+      "prompt": "Pour étudier le nombre de trajets par heure de départ, quelle paire doit émettre le Mapper ?",
+      "explanation": "La question porte sur l’activité horaire : la clé représente l’heure de départ et la valeur 1 représente un trajet à compter.",
+      "sourceOverride": "Chapitre 2 — Hadoop HDFS MapReduce, Partie 2 · diapositives 130",
+      "options": [
+        "(zone, heure de départ)",
+        "(heure de départ, montant facturé)",
+        "(heure de départ, 1)",
+        "(identifiant du trajet, heure de départ)"
+      ],
+      "correct": [
+        2
+      ]
+    },
+    {
+      "id": "q356",
+      "chapter": "mr",
+      "theme": "cas",
+      "level": 3,
+      "type": "qcm",
+      "prompt": "Un premier job calcule le revenu total de chaque zone. Les Reducers produisent chacun des totaux pour des zones différentes. Comment garantir le Top-10 global des zones ?",
+      "explanation": "Un classement global doit comparer les totaux de toutes les zones. Le cours propose un second job pour sélectionner les dix plus grands résultats ; les classements locaux seuls ne suffisent pas.",
+      "sourceOverride": "Chapitre 2 — Hadoop HDFS MapReduce, Partie 2 · diapositives 132–133",
+      "options": [
+        "Comparer uniquement les zones du Reducer le plus lent",
+        "Conserver les dix premiers enregistrements lus par chaque Mapper",
+        "Trier les trajets bruts selon leur montant individuel",
+        "Effectuer une sélection globale des dix plus grands totaux après le premier job"
+      ],
+      "correct": [
+        3
+      ]
+    },
+    {
+      "id": "q357",
+      "chapter": "mr",
+      "theme": "cas",
+      "level": 3,
+      "type": "open",
+      "prompt": "Une équipe souhaite comparer la distance moyenne des trajets par zone entre 7 h et 10 h. Définissez le filtre, la clé, la valeur intermédiaire et l’opération finale de réduction.",
+      "explanation": "Filtrer les départs dans [07:00, 10:00). Émettre (zone, (distance, 1)). Regrouper par zone, additionner les distances et les effectifs puis diviser la somme des distances par le nombre de trajets de la zone.",
+      "sourceOverride": "Chapitre 2 — Hadoop HDFS MapReduce, Partie 2 · diapositives 130–133",
+      "criteria": [
+        "Filtrer sur l’heure de départ avec un intervalle explicite",
+        "Choisir la zone comme clé",
+        "Transporter distance et effectif, puis diviser leurs sommes"
+      ]
+    },
+    {
+      "id": "q358",
+      "chapter": "mr",
+      "theme": "limites",
+      "level": 3,
+      "type": "open",
+      "prompt": "Le tableau final des trajets contient uniquement des identifiants de zone et des nombres de trajets. Pourquoi cette sortie ne suffit-elle pas encore à décider d’une redistribution des véhicules ?",
+      "explanation": "Le résultat est une agrégation brute. Il faut associer les identifiants aux zones réelles, comparer les volumes, les replacer dans leur contexte et relier l’indicateur à la décision opérationnelle. Le volume seul ne garantit pas la pertinence de la décision.",
+      "sourceOverride": "Chapitre 2 — Hadoop HDFS MapReduce, Partie 2 · diapositives 128–129",
+      "criteria": [
+        "Distinguer agrégation et décision",
+        "Proposer l’association des identifiants à des zones réelles",
+        "Relier la comparaison des volumes à une décision contextualisée"
       ]
     }
   ],

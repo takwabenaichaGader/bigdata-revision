@@ -1,0 +1,64 @@
+TAP version 13
+# Subtest: 358 questions uniques, 34 thèmes et références non vides
+ok 1 - 358 questions uniques, 34 thèmes et références non vides
+  ---
+  duration_ms: 4.421823
+  type: 'test'
+  ...
+# Subtest: toutes les questions objectives : réponses attendues et cas invalides
+ok 2 - toutes les questions objectives : réponses attendues et cas invalides
+  ---
+  duration_ms: 1.564191
+  type: 'test'
+  ...
+# Subtest: QCM multiples : crédit partiel et pénalité pour choix erroné
+ok 3 - QCM multiples : crédit partiel et pénalité pour choix erroné
+  ---
+  duration_ms: 0.281785
+  type: 'test'
+  ...
+# Subtest: réponses numériques : virgule décimale et rejet des entrées non numériques
+ok 4 - réponses numériques : virgule décimale et rejet des entrées non numériques
+  ---
+  duration_ms: 0.200493
+  type: 'test'
+  ...
+# Subtest: questions ouvertes : aucune correction automatique
+ok 5 - questions ouvertes : aucune correction automatique
+  ---
+  duration_ms: 0.517851
+  type: 'test'
+  ...
+# Subtest: sélections examen blanc : 20 questions distinctes et équilibre des parcours
+ok 6 - sélections examen blanc : 20 questions distinctes et équilibre des parcours
+  ---
+  duration_ms: 17.122241
+  type: 'test'
+  ...
+# Subtest: progression : dernière évaluation, non évaluées exclues
+ok 7 - progression : dernière évaluation, non évaluées exclues
+  ---
+  duration_ms: 0.91426
+  type: 'test'
+  ...
+# Subtest: structure de publication : assets présents et aucun secret
+ok 8 - structure de publication : assets présents et aucun secret
+  ---
+  duration_ms: 0.532784
+  type: 'test'
+  ...
+# Subtest: Fiches enrichies et cas intégratifs
+ok 9 - Fiches enrichies et cas intégratifs
+  ---
+  duration_ms: 0.775681
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 111.625127
