@@ -1,0 +1,1 @@
+9 tests Node réussis. Chromium, HTML autonome : 4 miniatures mesurées à 102×66 px aux largeurs 1440, 1024, 768 ; 74×53 px à 390. 358 questions, absence de débordement horizontal et d’erreur JavaScript sur accueil. Déploiement distant non testé.
