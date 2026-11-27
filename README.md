@@ -13,3 +13,6 @@ Publication GitHub Pages depuis la racine de main. Ne pas déposer le fichier pr
 
 ## V4.4 — Édition universitaire
 Nouvelle présentation dans `editorial.js` et `style.css`. Voir `GUIDE-V44.md`.
+
+## Version 4.5
+Voir GUIDE-V45.md et AUDIT-V45.md. Le site charge exclusivement release-450/.

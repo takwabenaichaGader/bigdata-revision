@@ -1,0 +1,100 @@
+TAP version 13
+# Subtest: première réussite, puis intervalle progressif à échéance
+ok 1 - première réussite, puis intervalle progressif à échéance
+  ---
+  duration_ms: 0.83477
+  type: 'test'
+  ...
+# Subtest: répétition immédiate ne décale pas l’échéance
+ok 2 - répétition immédiate ne décale pas l’échéance
+  ---
+  duration_ms: 0.242065
+  type: 'test'
+  ...
+# Subtest: erreur et faible confiance ramènent à une révision courte
+ok 3 - erreur et faible confiance ramènent à une révision courte
+  ---
+  duration_ms: 0.305932
+  type: 'test'
+  ...
+# Subtest: ancienne erreur récente ne compte pas comme révision espacée
+ok 4 - ancienne erreur récente ne compte pas comme révision espacée
+  ---
+  duration_ms: 0.599895
+  type: 'test'
+  ...
+# Subtest: autoévaluation exclue et migration des anciennes notes
+ok 5 - autoévaluation exclue et migration des anciennes notes
+  ---
+  duration_ms: 1.254373
+  type: 'test'
+  ...
+# Subtest: restauration validée et rejet des identifiants inconnus
+ok 6 - restauration validée et rejet des identifiants inconnus
+  ---
+  duration_ms: 0.852236
+  type: 'test'
+  ...
+# Subtest: 358 questions uniques, 34 thèmes et références non vides
+ok 7 - 358 questions uniques, 34 thèmes et références non vides
+  ---
+  duration_ms: 4.948789
+  type: 'test'
+  ...
+# Subtest: toutes les questions objectives : réponses attendues et cas invalides
+ok 8 - toutes les questions objectives : réponses attendues et cas invalides
+  ---
+  duration_ms: 1.452442
+  type: 'test'
+  ...
+# Subtest: QCM multiples : crédit partiel et pénalité pour choix erroné
+ok 9 - QCM multiples : crédit partiel et pénalité pour choix erroné
+  ---
+  duration_ms: 0.262186
+  type: 'test'
+  ...
+# Subtest: réponses numériques : virgule décimale et rejet des entrées non numériques
+ok 10 - réponses numériques : virgule décimale et rejet des entrées non numériques
+  ---
+  duration_ms: 0.17916
+  type: 'test'
+  ...
+# Subtest: questions ouvertes : aucune correction automatique
+ok 11 - questions ouvertes : aucune correction automatique
+  ---
+  duration_ms: 0.401406
+  type: 'test'
+  ...
+# Subtest: sélections examen blanc : 20 questions distinctes et équilibre des parcours
+ok 12 - sélections examen blanc : 20 questions distinctes et équilibre des parcours
+  ---
+  duration_ms: 17.018995
+  type: 'test'
+  ...
+# Subtest: progression : dernière évaluation, non évaluées exclues
+ok 13 - progression : dernière évaluation, non évaluées exclues
+  ---
+  duration_ms: 1.4844
+  type: 'test'
+  ...
+# Subtest: structure de publication : assets présents et aucun secret
+ok 14 - structure de publication : assets présents et aucun secret
+  ---
+  duration_ms: 0.638784
+  type: 'test'
+  ...
+# Subtest: Fiches enrichies et cas intégratifs
+ok 15 - Fiches enrichies et cas intégratifs
+  ---
+  duration_ms: 0.698855
+  type: 'test'
+  ...
+1..15
+# tests 15
+# suites 0
+# pass 15
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 126.796866
