@@ -44,3 +44,6 @@ Les illustrations 3D réutilisent exclusivement les images des supports PDF four
 
 ### Mise à jour GitHub Pages
 Importer tout le contenu de cette archive à la racine du dépôt de révision. Le nouveau fichier `visuals.js` et tous les WebP de `assets/` sont obligatoires. Ne pas modifier isima-exam.
+
+## Version 4.2
+Voir AUDIT-V42.md et GUIDE-V42.md. Charger v42.js après v4.js.
