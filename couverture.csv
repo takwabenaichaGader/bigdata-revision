@@ -1,0 +1,35 @@
+﻿Parcours;Thème;Diapositives;Compétence;Questions;Identifiants
+intro;Données, décision et chaîne de valeur;2–9, 16, 26–27;Relier une mesure à une décision justifiée.;6;q001, q002, q003, q004, q005, q165
+intro;Débit, latence et dimensionnement;10–14;Quantifier les contraintes de débit, stockage et délai séparément.;7;q006, q007, q008, q009, q010, q166, q199
+intro;Les 5 V et la qualité des données;15, 17–18;Identifier les 5 V à partir de contraintes mesurables.;5;q011, q012, q013, q014, q167
+intro;Scalabilité, distribution et résilience;19–21, 25;Distinguer capacité, distribution et redondance.;5;q015, q016, q017, q018, q168
+intro;Batch, streaming et plateforme de données;22–24, 28;Choisir un mode de traitement selon le délai.;6;q019, q020, q021, q022, q169, q200
+hdfs;Architecture Hadoop et calcul distribué;2–10;Associer chaque responsabilité au composant Hadoop.;6;q023, q024, q025, q026, q027, q170
+hdfs;HDFS, blocs et modèle d'accès;12–15;Calculer les blocs logiques et le volume utile répliqué.;9;q028, q029, q030, q031, q032, q033, q034, q171, q202
+hdfs;NameNode, DataNodes et surveillance;16–18;Distinguer chemin des métadonnées et chemin des données.;5;q035, q036, q037, q038, q172
+hdfs;Réplication, racks et pannes;19–20;Évaluer la disponibilité d'un fichier après perte de copies.;6;q039, q040, q041, q042, q173, q203
+hdfs;FsImage, EditLog, checkpoints et HA;21–23;Expliquer la persistance et la haute disponibilité des métadonnées.;5;q043, q044, q045, q046, q174
+hdfs;Lecture HDFS et proximité;24–25, 24a–24b;Reconstituer le chemin de lecture HDFS.;5;q047, q048, q049, q050, q175
+hdfs;Écriture HDFS, pipeline et accusés;26–27, 26a–26c;Expliquer le pipeline et les accusés de réception.;6;q051, q052, q053, q054, q055, q176
+hdfs;Data locality, modes Hadoop et Docker;28–30, 34;Choisir le placement du calcul et le mode de déploiement.;4;q056, q057, q058, q177
+hdfs;Configuration et commandes HDFS;31–33, C1–C5;Interpréter les commandes et paramètres HDFS.;14;q059, q060, q061, q062, q063, q064, q065, q066, q067, q068, q069, q070, q071, q178
+mr;MapReduce, paires et pipeline;36–42, 65–67;Suivre la transformation d'enregistrements en résultats par clé.;6;q072, q073, q074, q075, q076, q179
+mr;InputSplit, blocs et parallélisme;43–44, R11–R13;Distinguer unité de stockage, tâche et capacité simultanée.;6;q077, q078, q079, q080, q180, q209
+mr;Shuffle, Sort, Reduce et Combiner;45–48;Expliquer le regroupement et le coût du transfert.;7;q081, q082, q083, q084, q085, q086, q181
+mr;Exercices MapReduce : mots, ventes et logs;55–64;Choisir des couples adaptés à l'objectif métier.;9;q087, q088, q089, q090, q091, q092, q182, q204, q208
+mr;MRv1, YARN et ressources;49–54;Associer les responsabilités de MRv1 et YARN.;9;q093, q094, q095, q096, q097, q098, q099, q183, q210
+mr;Limites du traitement batch MapReduce;65–67;Identifier les workloads mal adaptés à MapReduce.;3;q100, q101, q184
+nosql;SQL, NoSQL et propriétés ACID;242–245a, 267–268;Comparer SQL et NoSQL et distinguer ACID.;7;q102, q103, q104, q105, q106, q185, q205
+nosql;Scalabilité, points chauds et partitions;246–247b;Analyser la charge, les partitions et leurs copies.;6;q107, q108, q109, q110, q111, q186
+nosql;Théorème CAP et garanties;248–250;Justifier le compromis C/A pendant une coupure réseau.;7;q112, q113, q114, q115, q116, q187, q207
+nosql;Les quatre familles et les modèles d'accès;244, 244a, 251, 264–266;Choisir le modèle selon l'accès dominant.;5;q117, q118, q119, q120, q188
+nosql;Redis, sessions et expiration;252–255;Comprendre les sessions, la lecture par clé et l'expiration.;7;q121, q122, q123, q124, q125, q126, q189
+nosql;Cassandra : partition et clustering;259–261;Déterminer les clés de partition et de clustering.;6;q127, q128, q129, q130, q190, q201
+nosql;Neo4j, graphe et lecture de motifs;262–263;Interpréter les nœuds, les relations et les motifs.;4;q131, q132, q133, q191
+nosql;Documents, JSON, BSON et identifiants;256–258, 269–271;Lire un document BSON et ses champs imbriqués.;6;q134, q135, q136, q137, q138, q192
+nosql;Validation des documents;272;Distinguer présence, type et contrainte de valeur.;4;q139, q140, q141, q193
+nosql;Embedding et Referencing;274–276;Choisir entre imbrication et référence selon les accès.;5;q142, q143, q144, q194, q206
+nosql;CRUD, recherche et projection;279–280;Interpréter les filtres et les projections.;6;q145, q146, q147, q148, q149, q195
+nosql;Mises à jour, suppression et résultats;281;Prévoir l'effet d'une mise à jour et lire son résultat.;6;q150, q151, q152, q153, q154, q196
+nosql;Tri, pagination et ordre stable;280, 282;Construire une pagination stable et interpréter le tri.;5;q155, q156, q157, q158, q197
+nosql;Index simples, plans et index composés;283–284;Choisir un index à partir d'un filtre et d'un tri.;7;q159, q160, q161, q162, q163, q164, q198
